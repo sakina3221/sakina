@@ -77,3 +77,112 @@ window.__tvApps = function () {
     ] });
   };
 })();
+
+/* أسماء الأندية بالعربي + شعاراتها (من TheSportsDB) */
+(function () {
+  var N = {"saudi arabia":"السعودية","japan":"اليابان","australia":"أستراليا","bahrain":"البحرين","china":"الصين","china pr":"الصين","indonesia":"إندونيسيا","iraq":"العراق","oman":"عمان","qatar":"قطر","united arab emirates":"الإمارات","uae":"الإمارات","kuwait":"الكويت","jordan":"الأردن","egypt":"مصر","morocco":"المغرب","tunisia":"تونس","algeria":"الجزائر","iran":"إيران","ir iran":"إيران","south korea":"كوريا الجنوبية","korea republic":"كوريا الجنوبية","uzbekistan":"أوزبكستان","yemen":"اليمن","palestine":"فلسطين","syria":"سوريا","lebanon":"لبنان","sudan":"السودان","libya":"ليبيا","india":"الهند","thailand":"تايلاند","vietnam":"فيتنام","argentina":"الأرجنتين","brazil":"البرازيل","france":"فرنسا","spain":"إسبانيا","england":"إنجلترا","germany":"ألمانيا","portugal":"البرتغال","italy":"إيطاليا","netherlands":"هولندا","mexico":"المكسيك","usa":"أمريكا","united states":"أمريكا","turkey":"تركيا","senegal":"السنغال","nigeria":"نيجيريا","cameroon":"الكاميرون","ghana":"غانا","croatia":"كرواتيا","belgium":"بلجيكا","uruguay":"الأوروغواي","colombia":"كولومبيا","ecuador":"الإكوادور","chile":"تشيلي"};
+  var A = {hilal:"الهلال",ittihad:"الاتحاد",ittihad:"الاتحاد",nassr:"النصر",ahli:"الأهلي",shabab:"الشباب",ettifaq:"الاتفاق",ittifaq:"الاتفاق",fateh:"الفتح",fath:"الفتح",taawoun:"التعاون",taawon:"التعاون",taaoun:"التعاون",fayha:"الفيحاء",fayhaa:"الفيحاء",khaleej:"الخليج",khaliji:"الخليج",raed:"الرائد",riyadh:"الرياض",damac:"ضمك",okhdood:"الأخدود",ukhdood:"الأخدود",akhdoud:"الأخدود",orobah:"العروبة",urubah:"العروبة",oruba:"العروبة",kholood:"الخلود",khulood:"الخلود",neom:"نيوم",qadsiah:"القادسية",qadisiyah:"القادسية",qadsiya:"القادسية",hazem:"الحزم",hazm:"الحزم",wehda:"الوحدة",wahda:"الوحدة",abha:"أبها",najran:"نجران",jabalain:"الجبلين",jubail:"الجبيل",batin:"الباطن",bateen:"الباطن",adalah:"العدالة",arabi:"العربي","real madrid":"ريال مدريد",barcelona:"برشلونة","manchester city":"مانشستر سيتي","manchester united":"مانشستر يونايتد",liverpool:"ليفربول",arsenal:"أرسنال",chelsea:"تشيلسي","bayern munich":"بايرن ميونخ","paris saint germain":"باريس سان جيرمان",psg:"باريس سان جيرمان",juventus:"يوفنتوس",inter:"إنتر ميلان",milan:"ميلان","ac milan":"ميلان","atletico madrid":"أتلتيكو مدريد"};
+  var L = {"saudi pro league":"دوري روشن السعودي","saudi arabian pro league":"دوري روشن السعودي","saudi professional league":"دوري روشن السعودي","roshn saudi league":"دوري روشن السعودي","king's cup":"كأس الملك","saudi king cup":"كأس الملك","king cup":"كأس الملك","saudi super cup":"كأس السوبر السعودي","afc champions league":"دوري أبطال آسيا","afc champions league elite":"دوري أبطال آسيا للنخبة","afc champions league two":"دوري أبطال آسيا 2","afc asian cup":"كأس آسيا","fifa world cup":"كأس العالم","fifa world cup qualifying":"تصفيات كأس العالم","international friendlies":"مباريات ودية","friendlies":"مباريات ودية","arab cup":"كأس العرب","gulf cup":"كأس الخليج","fifa arab cup":"كأس العرب"};
+  var STOP = {al:1,el:1,fc:1,sfc:1,sc:1,cf:1,club:1,saudi:1,fk:1,"al-":1};
+  function low(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’.]/g, "").replace(/-/g, " ").replace(/\s+/g, " ").trim(); }
+  function key(s) { return low(s).split(" ").filter(function (w) { return w && !STOP[w]; }).join(" "); }
+  var inv = {}; [N, A].forEach(function (m) { for (var k in m) inv[m[k]] = true; });
+  window.__ar = function (n) {
+    if (!n || /[؀-ۿ]/.test(n)) { return n; }
+    var l = low(n); if (N[l]) { return N[l]; }
+    if (L[l]) { return L[l]; }
+    var k = key(n); if (A[k]) { return A[k]; }
+    var f = k.split(" ")[0]; if (A[f] && k.split(" ").length <= 2) { return A[f]; }
+    return n;
+  };
+  var B = {}; try { B = JSON.parse(localStorage.getItem("sk_badges") || "{}"); } catch (e) {}
+  function save() { try { localStorage.setItem("sk_badges", JSON.stringify(B)); } catch (e) {} }
+  function canon(n) { return window.__ar(n); }
+  function badge(n, u) {
+    if (u) { return u; }
+    var c = canon(n); if (B[c]) { return B[c]; }
+    return "";
+  }
+  window.__rb = function (M) {
+    var ch = false;
+    M.forEach(function (m) {
+      [["home", "homeBadge"], ["away", "awayBadge"]].forEach(function (p) {
+        if (m[p[1]] && m[p[0]]) { var c = canon(m[p[0]]); if (B[c] !== m[p[1]]) { B[c] = m[p[1]]; ch = true; } }
+      });
+    });
+    if (ch) { save(); }
+  };
+  window.__fill = function (M) {
+    var need = {};
+    M.forEach(function (m) { [m.home, m.away].forEach(function (n) { if (n && !/[؀-ۿ]/.test(n) && !badge(n, m[n === m.home ? "homeBadge" : "awayBadge"])) { need[n] = 1; } }); });
+    var names = Object.keys(need).slice(0, 6);
+    if (!names.length) { return Promise.resolve(); }
+    var all = Promise.all(names.map(function (n) {
+      return fetch("https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=" + encodeURIComponent(n)).then(function (r) { return r.json(); }).then(function (j) {
+        var t = (j.teams || []).filter(function (x) { return x.strSport === "Soccer" && key(x.strTeam) === key(n); })[0] || (j.teams || [])[0];
+        if (t && t.strBadge) { B[canon(n)] = t.strBadge; }
+      }).catch(function () {});
+    })).then(save);
+    return Promise.race([all, new Promise(function (r) { setTimeout(r, 4000); })]);
+  };
+  window.__crest = function (u, Fb, name, url, extra) {
+    var src = badge(name, url), kids = [u.jsx(Fb, {}, "f")];
+    if (src) { kids.push(u.jsx("img", { className: "club-logo", src: src, alt: "", onError: function (e) { e.target.style.display = "none"; e.target.parentNode.className = e.target.parentNode.className.replace(" has-logo", ""); } }, "i")); }
+    return u.jsxs("span", { className: "team-crest" + (src ? " has-logo" : "") + (extra || ""), children: kids });
+  };
+})();
+
+/* ترتيب التطبيقات: اضغط OK مطولًا على أي تطبيق لتحريكه ثم OK للتثبيت */
+(function () {
+  var st = { key: null, subs: [], ctx: null, pt: null, fired: false, at: 0 }, bar = null;
+  window.__mv = st;
+  window.__mvSub = function (f) { st.subs.push(f); return function () { st.subs = st.subs.filter(function (x) { return x !== f; }); }; };
+  function notify() { st.subs.slice().forEach(function (f) { f(); }); }
+  function banner(on) {
+    if (!bar) { bar = document.createElement("div"); bar.className = "mv-banner"; bar.textContent = "حرّك التطبيق بالأسهم، ثم اضغط OK للتثبيت"; bar.onclick = drop; document.body.appendChild(bar); }
+    bar.style.display = on ? "block" : "none";
+  }
+  function drop() { st.key = null; banner(false); notify(); }
+  function grab(k) { st.key = k; st.at = Date.now(); banner(true); notify(); }
+  window.__mvCtx = function (keys, apply) { st.ctx = { keys: keys, apply: apply }; };
+  function isOk(e) { return e.key === "Enter" || e.keyCode === 13 || e.keyCode === 23; }
+  function move(dir) {
+    var c = st.ctx; if (!c || !st.key) { return; }
+    var keys = c.keys.slice(), i = keys.indexOf(st.key); if (i < 0) { return; }
+    var el = document.querySelector(".app-card.is-grabbed"), cards = [].slice.call(document.querySelectorAll(".app-card")), cols = cards.length;
+    if (el) { var t = el.getBoundingClientRect().top; cols = cards.filter(function (x) { return Math.abs(x.getBoundingClientRect().top - t) < 6; }).length || 1; }
+    var rtl = getComputedStyle(document.documentElement).direction === "rtl", d = 0;
+    if (dir === "left") { d = rtl ? 1 : -1; } else if (dir === "right") { d = rtl ? -1 : 1; }
+    else if (cols < cards.length) { d = dir === "down" ? cols : -cols; }
+    var j = Math.max(0, Math.min(keys.length - 1, i + d)); if (j === i) { return; }
+    keys.splice(i, 1); keys.splice(j, 0, st.key);
+    c.keys = keys; c.apply(keys);
+  }
+  window.addEventListener("keydown", function (e) {
+    if (!st.key) { return; }
+    var m = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" }[e.key] || ({ 37: "left", 39: "right", 38: "up", 40: "down" })[e.keyCode];
+    e.preventDefault(); e.stopPropagation();
+    if (m) { move(m); return; }
+    if (e.repeat || Date.now() - st.at < 500) { return; }
+    if (isOk(e) || e.key === "Escape" || e.keyCode === 27 || e.keyCode === 461 || e.key === "Backspace" || e.keyCode === 8) { drop(); }
+  }, true);
+  function start(app) {
+    clearTimeout(st.pt); st.fired = false;
+    st.pt = setTimeout(function () { st.pt = null; st.fired = true; grab(app.key); }, 650);
+  }
+  window.__lp = function (app, open) {
+    return {
+      onKeyDown: function (e) { if (isOk(e)) { e.preventDefault(); if (!e.repeat && !st.key && st.pt === null && !st.fired) { start(app); } } },
+      onKeyUp: function (e) {
+        if (!isOk(e)) { return; }
+        e.preventDefault();
+        if (st.pt !== null) { clearTimeout(st.pt); st.pt = null; if (!st.key) { open(app); } }
+        st.fired = false;
+      },
+      onMouseDown: function (e) { if (e.button === 0 && !st.key) { start(app); } },
+      onMouseUp: function () { if (st.pt !== null) { clearTimeout(st.pt); st.pt = null; } },
+      onMouseLeave: function () { if (st.pt !== null) { clearTimeout(st.pt); st.pt = null; } },
+      onClick: function () { if (st.fired) { st.fired = false; return; } if (st.key) { return; } open(app); }
+    };
+  };
+})();

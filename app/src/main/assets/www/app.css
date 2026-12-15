@@ -4738,15 +4738,15 @@ select {
 }
 
 [data-focusable] {
+  transition: box-shadow .2s, transform .18s, background-color .18s;
   transition: transform .16s ease-out, box-shadow .16s ease-out, background-color .16s, border-color .16s !important;
 }
 
 [data-focusable]:focus {
   z-index: 6;
-  outline-offset: 3px !important;
-  box-shadow: 0 0 0 9px rgba(var(--accent-rgb),.55) !important;
+  box-shadow: 0 0 0 3px #fff,0 0 0 9px rgba(var(--accent-rgb),.5) !important;
   filter: none !important;
-  outline: 4px solid #fff !important;
+  outline: none !important;
 }
 
 button[data-focusable]:focus, a[data-focusable]:focus {
@@ -4867,4 +4867,123 @@ input[data-focusable]:focus, select[data-focusable]:focus {
   right: 205px !important;
 }
 
-@supports not (gap:1px){.topbar>*+*{margin-right:18px}.brand>*+*{margin-right:10px}.mode-trigger>*+*{margin-right:9px}.header-weather>*+*{margin-right:9px}.header-location>*+*{margin-right:5px}.header-date>*+*{margin-top:5px}.main-dock>*+*{margin-top:5px}.main-dock button>*+*{margin-right:12px}.remote-footer>*+*{margin-right:20px}.remote-footer > span>*+*{margin-right:4px}.eyebrow>*+*{margin-right:7px}.section-title>*+*{margin-right:30px}.glass-button>*+*,.primary-button>*+*,.text-button>*+*,.mini-button>*+*,.danger-button>*+*{margin-right:8px}.button-pair>*+*{margin-right:8px}.source-note>*+*{margin-right:8px}.home-screen>*+*{margin-top:max(12px,}.family-message>*+*{margin-right:9px}.next-card-heading > span>*+*{margin-right:7px}.mini-schedule > span>*+*{margin-top:4px}.card-link>*+*{margin-right:7px}.home-info-row > button>*+*,.home-hijri>*+*{margin-right:11px}.home-info-row button > div>*+*{margin-top:2px}.weather-tomorrow span>*+*{margin-right:3px}.app-launch>*+*{margin-top:13px}.app-copy>*+*{margin-top:5px}.shahid-mark>*+*{margin-right:5px}.apps-toolbar>*+*{margin-right:16px}.filter-row>*+*{margin-right:6px}.search-field>*+*{margin-right:8px}.organize-controls>*+*{margin-right:12px}.organize-controls span>*+*{margin-right:4px}.remote-tip>*+*{margin-right:7px}.connection-badge>*+*{margin-right:5px}.rename-popover label>*+*{margin-top:7px}.rename-popover > div>*+*{margin-right:6px}.input-help>*+*{margin-right:13px}.offline-seal>*+*,.saved-indicator>*+*{margin-right:7px}.next-prayer-name>*+*{margin-right:12px}.prayer-alert-state>*+*{margin-right:7px}.setting-row>*+*{margin-right:20px}.range-control>*+*{margin-right:9px}.period-switch>*+*{margin-right:7px}.period-switch button>*+*{margin-right:8px}.dhikr-index>*+*{margin-right:10px}.dhikr-counter-row>*+*{margin-right:25px}.original-count>*+*{margin-top:3px}.dhikr-dots>*+*{margin-right:7px}.reset-all-athkar>*+*{margin-right:6px}.subsection-heading>*+*{margin-right:8px}.occasion-card > strong>*+*{margin-right:7px}.events-side>*+*{margin-top:12px}.weather-current>*+*{margin-right:13px}.weather-current > div>*+*{margin-top:7px}.weather-current > div span>*+*{margin-right:5px}.family-message-editor > header>*+*{margin-right:9px}.weather-credit>*+*{margin-right:6px}.match-competition>*+*{margin-right:8px}.delete-feature>*+*{margin-right:5px}.match-teams > div>*+*{margin-right:13px}.match-meta>*+*{margin-right:15px}.matches-list h3>*+*,.news-list h3>*+*{margin-right:7px}.match-row>*+*{margin-right:10px}.news-row>*+*{margin-right:12px}.official-sources button>*+*{margin-right:10px}.match-form>*+*{margin-top:12px}.match-form label>*+*{margin-top:6px}.settings-tabs>*+*{margin-top:6px}.settings-tabs button>*+*{margin-right:10px}.settings-section-heading>*+*{margin-right:11px}.stepper>*+*{margin-right:4px}.setting-callout>*+*{margin-right:8px}.native-settings-grid button>*+*{margin-right:11px}.backup-actions>*+*{margin-right:8px}.city-picker>*+*{margin-top:12px}.city-tabs button>*+*{margin-right:6px}.city-results>*+*{margin-top:6px}.city-results > button>*+*{margin-right:11px}.manual-city-form>*+*{margin-top:10px}.manual-city-form > label>*+*,.manual-city-form .form-pair label>*+*{margin-top:6px}.saved-cities > div>*+*{margin-right:10px}.mode-card-copy b>*+*{margin-right:5px}.mode-footer>*+*{margin-right:7px}.mural-caption>*+*{margin-right:14px}.mural-caption > div>*+*{margin-top:4px}.prayer-city>*+*{margin-right:6px}.prayer-before-card>*+*{margin-right:15px}.prayer-before-card > div>*+*{margin-top:4px}.toast>*+*{margin-right:9px}}
+.team-crest.has-logo {
+  color: rgba(0, 0, 0, 0);
+  background: rgba(255, 255, 255, .95);
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  transform: none;
+}
+
+.team-crest.has-logo.away {
+  background: rgba(255, 255, 255, .95);
+  transform: none;
+}
+
+.team-crest .club-logo {
+  object-fit: contain;
+  width: 82%;
+  height: 82%;
+  position: absolute;
+  top: 9%;
+  left: 9%;
+}
+
+.featured-match .team-crest.has-logo {
+  width: 104px;
+  height: 104px;
+}
+
+.sports-compact .featured-match .team-crest.has-logo {
+  width: 66px;
+  height: 66px;
+}
+
+.team-crest.mini {
+  vertical-align: middle;
+  border-radius: 50%;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: 0 8px;
+  display: inline-block;
+  transform: none;
+}
+
+.team-crest.mini.has-logo {
+  width: 36px;
+  height: 36px;
+}
+
+.team-crest.mini svg {
+  width: 18px;
+  height: 18px;
+}
+
+.featured-match .match-teams > b {
+  color: rgba(255, 255, 255, .65);
+  font-size: 22px;
+}
+
+.row-teams {
+  flex-wrap: wrap;
+  align-items: center;
+  display: flex;
+}
+
+.match-teams strong {
+  text-align: center;
+}
+
+.favorite-button {
+  display: none !important;
+}
+
+.home-app-shelf .app-shelf-grid.app-shelf-scroll {
+  scrollbar-width: none;
+  flex-wrap: nowrap;
+  padding: 8px 6px 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 0 !important;
+  display: flex !important;
+}
+
+.app-shelf-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.app-shelf-scroll .app-card {
+  flex: 0 0 250px;
+  width: 250px;
+  margin-left: 16px;
+  display: block !important;
+}
+
+.app-card.is-grabbed .app-launch {
+  z-index: 5;
+  position: relative;
+  box-shadow: 0 0 0 4px #fff,0 0 0 12px rgba(var(--accent-rgb),.6) !important;
+  outline: none !important;
+  transform: scale(1.08) !important;
+}
+
+.mv-banner {
+  text-align: center;
+  z-index: 9999;
+  color: #fff;
+  background: rgba(0, 0, 0, .9);
+  border: 2px solid #fff;
+  border-radius: 16px;
+  width: 600px;
+  margin-left: -300px;
+  padding: 14px 20px;
+  font-size: 24px;
+  display: none;
+  position: fixed;
+  top: 96px;
+  left: 50%;
+}
+
+@supports not (gap:1px){.topbar>*+*{margin-right:18px}.brand>*+*{margin-right:10px}.mode-trigger>*+*{margin-right:9px}.header-weather>*+*{margin-right:9px}.header-location>*+*{margin-right:5px}.header-date>*+*{margin-top:5px}.main-dock>*+*{margin-top:5px}.main-dock button>*+*{margin-right:12px}.remote-footer>*+*{margin-right:20px}.remote-footer > span>*+*{margin-right:4px}.eyebrow>*+*{margin-right:7px}.section-title>*+*{margin-right:30px}.glass-button>*+*,.primary-button>*+*,.text-button>*+*,.mini-button>*+*,.danger-button>*+*{margin-right:8px}.button-pair>*+*{margin-right:8px}.source-note>*+*{margin-right:8px}.home-screen>*+*{margin-top:max(12px,}.family-message>*+*{margin-right:9px}.next-card-heading > span>*+*{margin-right:7px}.mini-schedule > span>*+*{margin-top:4px}.card-link>*+*{margin-right:7px}.home-info-row > button>*+*,.home-hijri>*+*{margin-right:11px}.home-info-row button > div>*+*{margin-top:2px}.weather-tomorrow span>*+*{margin-right:3px}.app-launch>*+*{margin-top:13px}.app-copy>*+*{margin-top:5px}.shahid-mark>*+*{margin-right:5px}.apps-toolbar>*+*{margin-right:16px}.filter-row>*+*{margin-right:6px}.search-field>*+*{margin-right:8px}.organize-controls>*+*{margin-right:12px}.organize-controls span>*+*{margin-right:4px}.remote-tip>*+*{margin-right:7px}.connection-badge>*+*{margin-right:5px}.rename-popover label>*+*{margin-top:7px}.rename-popover > div>*+*{margin-right:6px}.input-help>*+*{margin-right:13px}.offline-seal>*+*,.saved-indicator>*+*{margin-right:7px}.next-prayer-name>*+*{margin-right:12px}.prayer-alert-state>*+*{margin-right:7px}.setting-row>*+*{margin-right:20px}.range-control>*+*{margin-right:9px}.period-switch>*+*{margin-right:7px}.period-switch button>*+*{margin-right:8px}.dhikr-index>*+*{margin-right:10px}.dhikr-counter-row>*+*{margin-right:25px}.original-count>*+*{margin-top:3px}.dhikr-dots>*+*{margin-right:7px}.reset-all-athkar>*+*{margin-right:6px}.subsection-heading>*+*{margin-right:8px}.occasion-card > strong>*+*{margin-right:7px}.events-side>*+*{margin-top:12px}.weather-current>*+*{margin-right:13px}.weather-current > div>*+*{margin-top:7px}.weather-current > div span>*+*{margin-right:5px}.family-message-editor > header>*+*{margin-right:9px}.weather-credit>*+*{margin-right:6px}.match-competition>*+*{margin-right:8px}.delete-feature>*+*{margin-right:5px}.match-teams > div>*+*{margin-right:13px}.match-meta>*+*{margin-right:15px}.matches-list h3>*+*,.news-list h3>*+*{margin-right:7px}.match-row>*+*{margin-right:10px}.news-row>*+*{margin-right:12px}.official-sources button>*+*{margin-right:10px}.match-form>*+*{margin-top:12px}.match-form label>*+*{margin-top:6px}.settings-tabs>*+*{margin-top:6px}.settings-tabs button>*+*{margin-right:10px}.settings-section-heading>*+*{margin-right:11px}.stepper>*+*{margin-right:4px}.setting-callout>*+*{margin-right:8px}.native-settings-grid button>*+*{margin-right:11px}.backup-actions>*+*{margin-right:8px}.city-picker>*+*{margin-top:12px}.city-tabs button>*+*{margin-right:6px}.city-results>*+*{margin-top:6px}.city-results > button>*+*{margin-right:11px}.manual-city-form>*+*{margin-top:10px}.manual-city-form > label>*+*,.manual-city-form .form-pair label>*+*{margin-top:6px}.saved-cities > div>*+*{margin-right:10px}.mode-card-copy b>*+*{margin-right:5px}.mode-footer>*+*{margin-right:7px}.mural-caption>*+*{margin-right:14px}.mural-caption > div>*+*{margin-top:4px}.prayer-city>*+*{margin-right:6px}.prayer-before-card>*+*{margin-right:15px}.prayer-before-card > div>*+*{margin-top:4px}.toast>*+*{margin-right:9px}.home-app-shelf .app-shelf-grid.app-shelf-scroll>*+*{margin-right:!important}}
