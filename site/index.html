@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سكينة</title>
+<meta name="claude:search" content="صفحة تنزيل تطبيق سكينة، لوحة بيت عربية لشاشات التلفاز: مواقيت الصلاة، الأذكار، لوحات جدارية، التطبيقات والمداخل والطقس. فيها زر تنزيل لشاشات LG webOS (ملف IPK) وقسم لشاشات أندرويد TV مثل TCL. صفحة داكنة بأزرق مضيء.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+
+/* التصميم: ليل أزرق مضيء من شعار التطبيق، عمود واحد مركّز على التنزيل، بطاقتان متجاورتان */
+:root{
+  --bg:#050a16; --surface:#0b1426; --surface-2:#101c33; --line:#1d2d4d;
+  --fg:#eaf1ff; --muted:#93a4c6; --accent:#4d8dff; --accent-fg:#04122e; --glow:#2a63ff55;
+  --ok:#35d49a; --soon:#f3b84b;
+  --display:'Noto Kufi Arabic','Tajawal',Tahoma,sans-serif; --body:'Tajawal','Noto Kufi Arabic',Tahoma,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f3f6fd; --surface:#ffffff; --surface-2:#eaf0fc; --line:#d3def5;
+  --fg:#0b1530; --muted:#51618a; --accent:#1f58e0; --accent-fg:#ffffff; --glow:#1f58e033;
+  --ok:#0b8f63; --soon:#a96b00; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f3f6fd; --surface:#ffffff; --surface-2:#eaf0fc; --line:#d3def5;
+  --fg:#0b1530; --muted:#51618a; --accent:#1f58e0; --accent-fg:#ffffff; --glow:#1f58e033;
+  --ok:#0b8f63; --soon:#a96b00; color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.8;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:1120px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{display:flex;align-items:center;gap:14px;padding-block:22px}
+header img{width:46px;height:46px;border-radius:12px}
+header b{font-family:var(--display);font-size:24px;font-weight:800}
+header span{color:var(--muted);font-size:15px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding-block:28px 56px}
+.hero-text{flex:1 1 380px;min-width:0}
+.eyebrow{color:var(--accent);font-weight:700;font-size:16px;letter-spacing:.02em}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(38px,7vw,70px);line-height:1.25;margin:10px 0 16px;text-wrap:balance}
+.lead{color:var(--muted);font-size:20px;max-width:34ch;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;font-family:var(--display);font-weight:700;font-size:17px;text-decoration:none;border:1.5px solid var(--accent);color:var(--fg);background:transparent}
+.btn.primary{background:var(--accent);color:var(--accent-fg);box-shadow:0 8px 28px var(--glow)}
+.btn:hover{filter:brightness(1.08)}
+.btn[aria-disabled="true"]{border-color:var(--line);color:var(--muted);background:var(--surface-2);cursor:not-allowed;box-shadow:none}
+.shot{flex:1 1 440px;min-width:0}
+.shot img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 70px var(--glow)}
+.shot figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(26px,4vw,36px);margin:0 0 8px}
+.sec{padding-block:36px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 36px;margin:22px 0 0;padding:0;list-style:none}
+.feat li{padding:16px 0;border-top:1px solid var(--line)}
+.feat b{display:block;font-family:var(--display);font-size:19px}
+.feat span{color:var(--muted);font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.card h3{font-family:var(--display);font-size:25px;margin:0;font-weight:800}
+.card p{margin:0;color:var(--muted)}
+.tag{font-size:14px;font-weight:700;padding:3px 14px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.tag.ok{color:var(--ok)} .tag.soon{color:var(--soon)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--muted);font-size:15px}
+.meta b{color:var(--fg);font-weight:500}
+ol{margin:0;padding:0 22px 0 0;color:var(--muted);font-size:16px}
+ol li{padding-block:4px}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;overflow-x:auto;vertical-align:bottom;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:0 8px;font:14px/1.9 ui-monospace,Menlo,Consolas,monospace;color:var(--fg)}
+.note{font-size:14.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-block:30px 44px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer b{color:var(--fg);font-family:var(--display)}
+@media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s,transform .15s}.btn:active{transform:translateY(1px)}}
+</style>
+
+</head>
+<body>
+<div class="wrap" dir="rtl" lang="ar">
+  <header>
+    <img src="logo.jpg" alt="شعار سكينة" width="46" height="46">
+    <div><b>سكينة</b><br><span>لوحة البيت لشاشات التلفاز</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">تطبيق عربي لشاشتك</div>
+      <h1>سكينة تملأ المكان</h1>
+      <p class="lead">مواقيت الصلاة والأذكار ولوحات الحرم والتراث، مع كل تطبيقاتك ومداخل الشاشة في واجهة هادئة وسريعة.</p>
+      <div class="cta">
+        <a class="btn primary" href="#lg">تنزيل لشاشات LG</a>
+        <a class="btn" href="#android">تنزيل لأندرويد</a>
+      </div>
+    </div>
+    <figure class="shot" style="margin:0">
+      <img src="home.jpg" alt="الشاشة الرئيسية في سكينة: ساعة الصلاة القادمة، رسالة العائلة، والأذكار" width="1280" height="553">
+      <figcaption>الشاشة الرئيسية</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec">
+    <h2>وش فيها</h2>
+    <ul class="feat">
+      <li><b>مواقيت الصلاة بدون إنترنت</b><span>أم القرى للسعودية، مع تنبيه قبل الصلاة بعشر دقائق وشاشة «حان الآن وقت الصلاة».</span></li>
+      <li><b>أذكار الصباح والمساء</b><span>خط كبير وعدّاد لكل ذكر بزر OK، تتبدّل حسب الوقت.</span></li>
+      <li><b>لوحات جدارية</b><span>الحرم والمآذن والسدو والبيت النجدي، تظهر لحالها لما تسكت الشاشة.</span></li>
+      <li><b>كل تطبيقاتك ومداخلك</b><span>التطبيقات المثبتة بأيقوناتها، وفتح HDMI من مكان واحد.</span></li>
+      <li><b>الطقس والمناسبات</b><span>مدن السعودية ومنها جازان وفرسان، وعدّاد لرمضان والأعياد واليوم الوطني.</span></li>
+      <li><b>رسالة العائلة</b><span>اكتب رسالة تظهر لكل أهل البيت على الشاشة الرئيسية.</span></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="download">
+    <h2>التنزيل</h2>
+    <p style="color:var(--muted);margin:0">اختر نوع شاشتك. النسخة الحالية تجريبية.</p>
+    <div class="cards">
+      <article class="card" id="lg">
+        <div class="card-top"><h3>شاشات LG</h3><span class="tag ok">متاح</span></div>
+        <p>لأنظمة webOS، ملف IPK يُركَّب عبر وضع المطور.</p>
+        <div class="meta"><span>الإصدار <b>1.1.2</b></span><span>الحجم <b>4.5 ميغابايت</b></span><span>الصيغة <b>IPK</b></span></div>
+        <a class="btn primary" href="Sakina-LG-1.1.2.ipk" download>تنزيل ملف IPK</a>
+        <ol>
+          <li>على الشاشة: ثبّت تطبيق <b>Developer Mode</b> وفعّله.</li>
+          <li>على الكمبيوتر: ثبّت <b>webOS CLI</b> وأضف الشاشة: <code>ares-setup-device</code></li>
+          <li>ركّب الملف: <code>ares-install -d tv Sakina-LG-1.1.2.ipk</code></li>
+        </ol>
+        <p class="note">لقراءة كل التطبيقات بأيقوناتها اضغط الزر الأزرق في الريموت ووافق على الطلب في الشاشة مرة واحدة.</p>
+      </article>
+
+      <article class="card" id="android">
+        <div class="card-top"><h3>أندرويد TV</h3><span class="tag ok">متاح</span></div>
+        <p>لشاشات TCL وغيرها من أجهزة أندرويد TV وGoogle TV.</p>
+        <div class="meta"><span>الإصدار <b>1.1.2</b></span><span>الصيغة <b>APK</b></span></div>
+        <a class="btn primary" href="Sakina-Android-1.1.2.apk" download>تنزيل ملف APK</a>
+        <ol>
+          <li>افتح متصفح الشاشة واكتب رابط هذي الصفحة.</li>
+          <li>اضغط «تنزيل ملف APK».</li>
+          <li>إذا طلبت الشاشة: اسمح بالتثبيت من هذا المصدر، ثم افتح الملف واضغط <b>تثبيت</b>.</li>
+        </ol>
+        <p class="note">التطبيقات والمداخل تُقرأ مباشرة من أندرويد بدون ربط. ولتشغيله مع فتح الشاشة: إعدادات ← التطبيقات الافتراضية ← الشاشة الرئيسية ← سكينة.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <span>صنع / <b>محمد عبدالعزيز فقيهي</b></span>
+    <span>سكينة 1.1.2</span>
+  </footer>
+</div>
+</body>
+</html>
