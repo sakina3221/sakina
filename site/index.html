@@ -107,6 +107,34 @@ a.how{color:var(--accent);font-weight:700;text-decoration:none;font-size:16px}
 .steps ul{margin:6px 0 0;padding-inline-start:22px;color:var(--muted);font-size:16px}
 .steps .link{display:inline-block;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:6px 18px;font:700 22px/1.6 monospace}
 .panel .note{margin:16px 0 0}
+
+a:focus,button:focus,input:focus{outline:3px solid var(--accent);outline-offset:3px}
+.steps .link{max-width:100%;overflow-wrap:anywhere;font-size:clamp(15px,4.6vw,22px)}
+.tv-hint{display:none}
+@media (max-width:700px){
+  body{font-size:17px}
+  .hero{gap:24px;padding-block:12px 36px}
+  .lead{font-size:18px;max-width:none}
+  .cta .btn{flex:1 1 100%}
+  .tv-start{font-size:16px;padding:0 20px;min-height:50px;white-space:nowrap}
+  .tv-hint{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+  .card{padding:20px}
+  .panel{padding:16px}
+  .steps>li{padding:16px 48px 16px 0}
+  .steps>li:before{width:34px;height:34px;font-size:16px;top:16px}
+  .steps h4{font-size:18px}
+  .steps ul{padding-inline-start:18px;font-size:15px}
+  .tab{flex:1 1 100%}
+  .meta{flex-wrap:wrap}
+}
+@media (min-width:1600px){
+  body{font-size:22px}
+  .wrap{max-width:1500px}
+  .btn{min-height:64px;font-size:21px}
+  .tab{min-height:60px;font-size:21px}
+  .steps h4{font-size:25px}
+  .steps ul,.card p,.feat span{font-size:20px}
+}
 </style>
 
 </head>
@@ -135,6 +163,7 @@ a.how{color:var(--accent);font-weight:700;text-decoration:none;font-size:16px}
         <button type="button" class="tv-start" id="tv-start"><span>&#9654;</span> جرّب سكينة الحين</button>
       </div>
       <figcaption>تجربة حقيقية داخل الصفحة. بعد ما تبدأ: الأسهم للتنقل، Enter للاختيار، Esc للرجوع. <a href="demo.html" target="_blank" rel="noopener">فتح بملء الشاشة</a></figcaption>
+      <span class="tv-hint">على الجوال: افتحها بملء الشاشة ولف الجوال أفقيًا.</span>
     </figure>
   </section>
 
@@ -232,6 +261,7 @@ a.how{color:var(--accent);font-weight:700;text-decoration:none;font-size:16px}
 var tv=document.getElementById("tv"),f=document.getElementById("tv-f");
 function fit(){var k=tv.clientWidth/1920;f.style.transform="scale("+k+")"}
 document.getElementById("tv-start").onclick=function(){
+  if(window.innerWidth<700){location.href="demo.html";return}
   if(!f.getAttribute("src")){f.setAttribute("src","demo/index.html")}
   tv.className+=" on";fit();f.tabIndex=0;
   setTimeout(function(){try{f.contentWindow.focus()}catch(e){}f.focus()},300);
@@ -301,11 +331,11 @@ $("gate-f").onsubmit=function(e){
   busy=true;
   sha("sakina|"+c).then(function(h){
     var ok=HASHES.indexOf(h)>-1;
-    if(ok){var b=pending;setUnlocked();close();busy=false;var a=link(b);unlockAll();a.click()}
+    if(ok){var b=pending;close();busy=false;var a=document.createElement("a");a.href=atob(FILES[b.getAttribute("data-dl")]);a.setAttribute("download","");a.style.display="none";document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a)},1500)}
     else{fails++;$("gate-e").textContent="الكود غير صحيح. تأكد منه وحاول مرة ثانية.";setTimeout(function(){busy=false},Math.min(fails,5)*800)}
   });
 };
-if(unlocked())unlockAll();
+try{localStorage.removeItem("sk_unlock")}catch(e){}
 })();
 </script>
 </body>
