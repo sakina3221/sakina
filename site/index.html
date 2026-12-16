@@ -70,6 +70,43 @@ code{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;over
 footer{border-top:1px solid var(--line);margin-top:40px;padding-block:30px 44px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 footer b{color:var(--fg);font-family:var(--display)}
 @media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s,transform .15s}.btn:active{transform:translateY(1px)}}
+
+.gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,16,.78)}
+.gate-box{width:100%;max-width:440px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 30px 90px var(--glow)}
+.gate-box h3{font-family:var(--display);font-size:24px;margin:0 0 6px}
+.gate-box p{color:var(--muted);margin:0 0 16px;font-size:16px}
+.gate-box input{width:100%;height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--fg);font:700 22px/1 var(--display);letter-spacing:.08em;text-align:center;direction:ltr;padding:0 12px}
+.gate-box input:focus{outline:3px solid var(--accent);outline-offset:2px}
+.gate-err{min-height:28px;color:#ff7b7b;font-size:16px;margin:10px 0 0}
+.gate-row{display:flex;gap:10px;margin-top:8px}.gate-row .btn{flex:1;cursor:pointer}
+button.btn{font-family:var(--display);cursor:pointer;color:var(--fg);background:transparent}
+button.btn.primary{background:var(--accent);color:var(--accent-fg)}
+
+.tv{position:relative;width:100%;height:0;padding-top:56.25%;overflow:hidden;border-radius:18px;border:1px solid var(--line);box-shadow:0 24px 70px var(--glow);background:#000}
+.tv-poster{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.tv iframe{position:absolute;top:0;left:0;width:1920px;height:1080px;border:0;transform-origin:0 0;display:none}
+.tv.on iframe{display:block}.tv.on .tv-poster,.tv.on .tv-start{display:none}
+.tv-start{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 30px;border-radius:16px;border:0;background:var(--accent);color:var(--accent-fg);font:800 19px/1 var(--display);cursor:pointer;box-shadow:0 10px 34px var(--glow)}
+.tv-start:hover{filter:brightness(1.1)}
+.shot figcaption a{color:var(--accent)}
+a.store{margin-inline-start:auto;min-height:44px;padding:0 20px;font-size:16px}
+
+a.how{color:var(--accent);font-weight:700;text-decoration:none;font-size:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tab{min-height:48px;padding:0 22px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:700 17px/1 var(--display);cursor:pointer}
+.tab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}
+.panel .sub{color:var(--muted);margin:0 0 6px}
+.panel .short{margin:0 0 18px}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+.steps>li{counter-increment:s;position:relative;padding:18px 62px 18px 0;border-top:1px solid var(--line)}
+.steps>li:before{content:counter(s);position:absolute;right:0;top:18px;width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:flex;align-items:center;justify-content:center;font:800 19px/1 var(--display)}
+.steps h4{font-family:var(--display);font-size:20px;margin:0 0 6px;color:var(--fg)}
+.steps li,.steps p{color:var(--fg)}
+.steps p{margin:0 0 8px}
+.steps ul{margin:6px 0 0;padding-inline-start:22px;color:var(--muted);font-size:16px}
+.steps .link{display:inline-block;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:6px 18px;font:700 22px/1.6 monospace}
+.panel .note{margin:16px 0 0}
 </style>
 
 </head>
@@ -78,6 +115,7 @@ footer b{color:var(--fg);font-family:var(--display)}
   <header>
     <img src="logo.jpg" alt="شعار سكينة" width="46" height="46">
     <div><b>سكينة</b><br><span>لوحة البيت لشاشات التلفاز</span></div>
+    <a class="btn primary store" href="https://sakina1.rmz.gg/" target="_blank" rel="noopener">المتجر</a>
   </header>
 
   <section class="hero">
@@ -91,8 +129,12 @@ footer b{color:var(--fg);font-family:var(--display)}
       </div>
     </div>
     <figure class="shot" style="margin:0">
-      <img src="home.jpg" alt="الشاشة الرئيسية في سكينة: ساعة الصلاة القادمة، رسالة العائلة، والأذكار" width="1280" height="553">
-      <figcaption>الشاشة الرئيسية</figcaption>
+      <div class="tv" id="tv">
+        <img src="home.jpg" alt="الشاشة الرئيسية في سكينة" class="tv-poster" width="1280" height="553">
+        <iframe id="tv-f" title="تجربة سكينة" tabindex="-1"></iframe>
+        <button type="button" class="tv-start" id="tv-start"><span>&#9654;</span> جرّب سكينة الحين</button>
+      </div>
+      <figcaption>تجربة حقيقية داخل الصفحة. بعد ما تبدأ: الأسهم للتنقل، Enter للاختيار، Esc للرجوع. <a href="demo.html" target="_blank" rel="noopener">فتح بملء الشاشة</a></figcaption>
     </figure>
   </section>
 
@@ -110,40 +152,161 @@ footer b{color:var(--fg);font-family:var(--display)}
 
   <section class="sec" id="download">
     <h2>التنزيل</h2>
-    <p style="color:var(--muted);margin:0">اختر نوع شاشتك. النسخة الحالية تجريبية.</p>
+    <p style="color:var(--muted);margin:0">اختر نوع شاشتك. التنزيل يحتاج كود التفعيل اللي وصلك عند الشراء.</p>
     <div class="cards">
       <article class="card" id="lg">
         <div class="card-top"><h3>شاشات LG</h3><span class="tag ok">متاح</span></div>
         <p>لأنظمة webOS، ملف IPK يُركَّب عبر وضع المطور.</p>
         <div class="meta"><span>الإصدار <b>1.1.2</b></span><span>الحجم <b>4.5 ميغابايت</b></span><span>الصيغة <b>IPK</b></span></div>
-        <a class="btn primary" href="Sakina-LG-1.1.2.ipk" download>تنزيل ملف IPK</a>
-        <ol>
-          <li>على الشاشة: ثبّت تطبيق <b>Developer Mode</b> وفعّله.</li>
-          <li>على الكمبيوتر: ثبّت <b>webOS CLI</b> وأضف الشاشة: <code>ares-setup-device</code></li>
-          <li>ركّب الملف: <code>ares-install -d tv Sakina-LG-1.1.2.ipk</code></li>
-        </ol>
-        <p class="note">لقراءة كل التطبيقات بأيقوناتها اضغط الزر الأزرق في الريموت ووافق على الطلب في الشاشة مرة واحدة.</p>
+        <button type="button" class="btn primary" data-dl="lg" data-label="تنزيل ملف IPK">تنزيل ملف IPK</button>
+        <a class="how" href="#install" data-tab="lg">طريقة التثبيت على LG ↓</a>
       </article>
 
       <article class="card" id="android">
         <div class="card-top"><h3>أندرويد TV</h3><span class="tag ok">متاح</span></div>
         <p>لشاشات TCL وغيرها من أجهزة أندرويد TV وGoogle TV.</p>
         <div class="meta"><span>الإصدار <b>1.1.2</b></span><span>الصيغة <b>APK</b></span></div>
-        <a class="btn primary" href="Sakina-Android-1.1.2.apk" download>تنزيل ملف APK</a>
-        <ol>
-          <li>افتح متصفح الشاشة واكتب رابط هذي الصفحة.</li>
-          <li>اضغط «تنزيل ملف APK».</li>
-          <li>إذا طلبت الشاشة: اسمح بالتثبيت من هذا المصدر، ثم افتح الملف واضغط <b>تثبيت</b>.</li>
-        </ol>
-        <p class="note">التطبيقات والمداخل تُقرأ مباشرة من أندرويد بدون ربط. ولتشغيله مع فتح الشاشة: إعدادات ← التطبيقات الافتراضية ← الشاشة الرئيسية ← سكينة.</p>
+        <button type="button" class="btn primary" data-dl="android" data-label="تنزيل ملف APK">تنزيل ملف APK</button>
+        <a class="how" href="#install" data-tab="android">طريقة التثبيت على أندرويد ↓</a>
       </article>
     </div>
   </section>
 
+
+  <section class="sec" id="install">
+    <h2>التثبيت</h2>
+    <p style="color:var(--muted);margin:0 0 16px">اختر نوع تلفزيونك. تعرفه من شكل الشاشة الرئيسية أو من إعدادات التلفزيون (حول التلفزيون).</p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" class="tab on" data-tab="android" aria-selected="true">أندرويد TV وGoogle TV</button>
+      <button type="button" role="tab" class="tab" data-tab="lg" aria-selected="false">شاشات LG</button>
+    </div>
+
+    <div class="panel" id="p-android">
+      <p class="sub">سوني، TCL، شاومي، هايسنس أندرويد، Chromecast…</p>
+      <p class="short"><b>باختصار:</b> نزّل تطبيق Downloader البرتقالي من متجر التلفزيون، واكتب فيه رابط هذا الموقع، وأدخل كود التفعيل، ثم اضغط تثبيت.</p>
+      <ol class="steps">
+        <li><h4>ثبّت Downloader من متجر التلفزيون</h4>
+          <p>افتح متجر Google Play في التلفزيون (في Google TV: تبويب التطبيقات ثم البحث)، وابحث عن <b>Downloader</b>.</p>
+          <ul><li>بيطلع لك أكثر من تطبيق بنفس الاسم. اختر <b>Downloader by AFTVnews</b>: الأيقونة البرتقالية بحرف D. الباقي تطبيقات ثانية مليانة إعلانات.</li><li>التطبيق مجاني.</li></ul></li>
+        <li><h4>افتحه واكتب رابط الموقع</h4>
+          <p>أول ما تفتحه بتطلع لك صفحة موقع AFTVnews، وهذا طبيعي. اطلع بالريموت للخانة البيضاء فوق (مكتوب فيها «Click here to enter a URL, Short Code, or Search Term…») واضغط OK. إذا فيها كتابة قديمة اضغط Clear، واكتب:</p>
+          <p class="link" dir="ltr">sakina3221.github.io/sakina</p>
+          <ul><li>النقطة <b>.</b> والشرطة المائلة <b>/</b> تلقاها تحت جنب المسافة، أو من <b>?123</b>. كل الحروف صغيرة.</li><li>بعدها اضغط <b>Go</b>. لو فتح لك بحث بدل الموقع، اكتبه كامل: <span dir="ltr">https://sakina3221.github.io/sakina/</span></li></ul></li>
+        <li><h4>أدخل كود التفعيل ونزّل</h4>
+          <p>تفتح لك صفحة سكينة. اضغط <b>تنزيل ملف APK</b>، واكتب كود التفعيل اللي وصلك من المتجر، ويبدأ تنزيل الملف.</p></li>
+        <li><h4>اسمح له بالتثبيت (مرة وحدة)</h4>
+          <p>أول مرة بيقول لك التلفزيون إن التثبيت من هالمصدر مو مسموح. اضغط الإعدادات اللي في نفس الرسالة، وفعّل Downloader، وارجع بزر الرجوع.</p>
+          <ul><li>أو من القائمة: الإعدادات ⚙️ ← التطبيقات ← الأمان والقيود ← مصادر غير معروفة (أو «تطبيقات غير معروفة») ← فعّل Downloader.</li><li>Google TV (مثل TCL وهايسنس الجديدة) يخفي هالخيار: الإعدادات ← النظام ← حول، وانزل لـ <b>إصدار نظام التشغيل Android TV</b> واضغط عليه ٧ مرات ورا بعض لين يقول «أنت الآن مطوّر». بعدها يطلع الخيار.</li><li>الأسماء تختلف شوي حسب الشركة ولغة التلفزيون، بس الترتيب نفسه.</li></ul></li>
+        <li><h4>ثبّت وافتح</h4>
+          <p>اضغط <b>تثبيت</b> ثم <b>فتح</b>. بيسألك Downloader إذا تبي تحذف ملف التثبيت: اضغط Delete، ما تحتاجه بعدها. «سكينة» بتلقاها بين تطبيقات التلفزيون.</p>
+          <ul><li>لتشغيلها أول ما تفتح الشاشة: الإعدادات ← التطبيقات الافتراضية ← الشاشة الرئيسية ← سكينة (يختلف حسب التلفزيون وقد لا يظهر في Google TV).</li></ul></li>
+      </ol>
+      <p class="note">للتحديث: نزّل الملف الجديد من الموقع بنفس الطريقة وثبّته فوق القديم. إذا رفض التلفزيون التثبيت فوقه، احذف النسخة القديمة أول ثم ثبّت الجديدة.</p>
+    </div>
+
+    <div class="panel" id="p-lg" hidden>
+      <p class="sub">تلفزيون LG وتلفزيونات webOS</p>
+      <ol class="steps">
+        <li><h4>فعّل وضع المطوّر (مرة وحدة)</h4>
+          <p>سوّ حساب مجاني في موقع مطوري LG webOS. في التلفزيون: المتجر (LG Content Store) ← ابحث عن <b>Developer Mode</b> وثبّته ← سجّل دخول ← فعّل <b>Dev Mode Status</b> (يعيد التشغيل) ثم فعّل <b>Key Server</b>.</p></li>
+        <li><h4>نزّل الملف وبرنامج التثبيت على الكمبيوتر</h4>
+          <p>نزّل ملف <b>IPK</b> من هذي الصفحة (بعد إدخال كود التفعيل)، ونزّل برنامج <b>webOS Dev Manager</b> المجاني (ماك وويندوز) من صفحة webosbrew في GitHub. في الماك إذا قال «لا يمكن فتحه»: زر يمين على البرنامج ← فتح.</p></li>
+        <li><h4>اربطه بالتلفزيون</h4>
+          <p>الكمبيوتر والتلفزيون على نفس الشبكة. في البرنامج اختر <b>Add Device</b> واكتب عنوان IP والـ Passphrase الظاهرين في تطبيق Developer Mode.</p></li>
+        <li><h4>ثبّت</h4>
+          <p>من Apps اضغط <b>Install</b> واختر الملف. بعدها افتح «سكينة» من قائمة تطبيقات التلفزيون.</p>
+          <ul><li>لقراءة كل التطبيقات بأيقوناتها: اضغط الزر الأزرق في الريموت ووافق على الطلب في الشاشة مرة واحدة.</li></ul></li>
+      </ol>
+      <p class="note"><b>تنويه:</b> وضع المطوّر في LG له مدة تظهر في تطبيق Developer Mode. افتحه كل كم أسبوع واضغط <b>Extend Session Time</b>، لأن انتهاء المدة يحذف التطبيقات المثبتة بهالطريقة. وللتحديث: ثبّت الملف الجديد فوق القديم.</p>
+    </div>
+  </section>
+
   <footer>
-    <span>صنع / <b>محمد عبدالعزيز فقيهي</b></span>
+    <span>المطور / <b>محمد عبدالعزيز فقيهي</b></span>
     <span>سكينة 1.1.2</span>
   </footer>
 </div>
+
+<script>
+(function(){
+var tv=document.getElementById("tv"),f=document.getElementById("tv-f");
+function fit(){var k=tv.clientWidth/1920;f.style.transform="scale("+k+")"}
+document.getElementById("tv-start").onclick=function(){
+  if(!f.getAttribute("src")){f.setAttribute("src","demo/index.html")}
+  tv.className+=" on";fit();f.tabIndex=0;
+  setTimeout(function(){try{f.contentWindow.focus()}catch(e){}f.focus()},300);
+};
+window.addEventListener("resize",fit);
+})();
+</script>
+<script>
+(function(){
+function show(t){var ts=document.querySelectorAll(".tab");for(var i=0;i<ts.length;i++){var on=ts[i].getAttribute("data-tab")===t;ts[i].className="tab"+(on?" on":"");ts[i].setAttribute("aria-selected",on?"true":"false")}
+document.getElementById("p-android").hidden=t!=="android";document.getElementById("p-lg").hidden=t!=="lg"}
+document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.getAttribute&&t.getAttribute("data-tab")&&(t.className.indexOf("tab")>-1||t.className.indexOf("how")>-1)){show(t.getAttribute("data-tab"));return}t=t.parentNode}});
+})();
+</script>
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-t">
+  <form class="gate-box" id="gate-f" autocomplete="off">
+    <h3 id="gate-t">كود التفعيل</h3>
+    <p>اكتب الكود اللي وصلك عند الشراء عشان يبدأ التنزيل. ما عندك كود؟ <a href="https://sakina1.rmz.gg/" target="_blank" rel="noopener" style="color:var(--accent)">اشتره من المتجر</a>.</p>
+    <input id="gate-i" type="text" inputmode="text" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" spellcheck="false" aria-label="كود التفعيل">
+    <div class="gate-err" id="gate-e" role="alert"></div>
+    <div class="gate-row"><button type="submit" class="btn primary">تحقق وتنزيل</button><button type="button" class="btn" id="gate-x">إلغاء</button></div>
+  </form>
+</div>
+<script>
+(function(){
+var HASHES=["e6a6cbff3d0d3154165f01d6d6130c1a621111a6e0f53e79cc45caf3a164f32f"],FILES={lg:"U2FraW5hLUxHLTEuMS4yLmlwaw==",android:"U2FraW5hLUFuZHJvaWQtMS4xLjIuYXBr"};
+function $(i){return document.getElementById(i)}
+function norm(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
+function sha(msg){
+  if(window.crypto&&crypto.subtle&&window.TextEncoder){
+    return crypto.subtle.digest("SHA-256",new TextEncoder().encode(msg)).then(function(b){var a=new Uint8Array(b),o="";for(var i=0;i<a.length;i++)o+=("0"+a[i].toString(16)).slice(-2);return o});
+  }
+  return Promise.resolve(sha256js(msg));
+}
+function sha256js(m){
+  var K=[],H=[],n=2,c=0;
+  while(c<64){var p=true;for(var i=2;i*i<=n;i++){if(n%i===0){p=false;break}}
+    if(p){if(c<8)H[c]=((Math.pow(n,.5)%1)*4294967296)|0;K[c]=((Math.pow(n,1/3)%1)*4294967296)|0;c++}n++}
+  var b=unescape(encodeURIComponent(m)),l=b.length*8,w=[],i,j;
+  for(i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);
+  w[l>>5]|=0x80<<(24-l%32);w[(((l+64)>>9)<<4)+15]=l;
+  function R(x,k){return(x>>>k)|(x<<(32-k))}
+  for(i=0;i<w.length;i+=16){
+    var W=[],a=H[0],bb=H[1],cc=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(j=0;j<64;j++){
+      if(j<16)W[j]=w[i+j]|0;else{var s0=R(W[j-15],7)^R(W[j-15],18)^(W[j-15]>>>3),s1=R(W[j-2],17)^R(W[j-2],19)^(W[j-2]>>>10);W[j]=(W[j-16]+s0+W[j-7]+s1)|0}
+      var S1=R(e,6)^R(e,11)^R(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[j]+W[j])|0,S0=R(a,2)^R(a,13)^R(a,22),mj=(a&bb)^(a&cc)^(bb&cc),t2=(S0+mj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=cc;cc=bb;bb=a;a=(t1+t2)|0}
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+cc)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}
+  var o="";for(i=0;i<8;i++)o+=("00000000"+(H[i]>>>0).toString(16)).slice(-8);return o}
+window.__sha256js=sha256js;
+function unlocked(){try{return localStorage.getItem("sk_unlock")==="1"}catch(e){return false}}
+function setUnlocked(){try{localStorage.setItem("sk_unlock","1")}catch(e){}}
+function link(btn){
+  var a=document.createElement("a");a.className=btn.className;a.href=atob(FILES[btn.getAttribute("data-dl")]);a.setAttribute("download","");a.textContent=btn.getAttribute("data-label");btn.parentNode.replaceChild(a,btn);return a}
+function unlockAll(){var bs=document.querySelectorAll("button[data-dl]");for(var i=0;i<bs.length;i++)link(bs[i])}
+var pending=null,fails=0,busy=false;
+function open(btn){pending=btn;$("gate-e").textContent="";$("gate-i").value="";$("gate").hidden=false;setTimeout(function(){$("gate-i").focus()},30)}
+function close(){$("gate").hidden=true;pending=null}
+document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.getAttribute&&t.getAttribute("data-dl")&&t.tagName==="BUTTON"){e.preventDefault();open(t);return}t=t.parentNode}});
+$("gate-x").onclick=close;
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("gate").hidden)close()});
+$("gate-f").onsubmit=function(e){
+  e.preventDefault();if(busy)return;
+  var c=norm($("gate-i").value);
+  if(c.length<8){$("gate-e").textContent="اكتب الكود كاملًا.";return}
+  busy=true;
+  sha("sakina|"+c).then(function(h){
+    var ok=HASHES.indexOf(h)>-1;
+    if(ok){var b=pending;setUnlocked();close();busy=false;var a=link(b);unlockAll();a.click()}
+    else{fails++;$("gate-e").textContent="الكود غير صحيح. تأكد منه وحاول مرة ثانية.";setTimeout(function(){busy=false},Math.min(fails,5)*800)}
+  });
+};
+if(unlocked())unlockAll();
+})();
+</script>
 </body>
 </html>

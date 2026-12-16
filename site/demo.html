@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تجربة سكينة</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}
+iframe{position:absolute;top:0;left:0;width:1920px;height:1080px;border:0;transform-origin:0 0}
+a{position:fixed;top:10px;right:10px;z-index:5;color:#fff;background:#000a;border:1px solid #fff5;border-radius:10px;padding:6px 14px;font:600 14px sans-serif;text-decoration:none}</style></head>
+<body><a href="./">رجوع للموقع</a><iframe id="f" src="demo/index.html" title="تجربة سكينة"></iframe>
+<script>(function(){var f=document.getElementById("f");function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);f.style.transform="scale("+s+")";f.style.left=((innerWidth-1920*s)/2)+"px";f.style.top=((innerHeight-1080*s)/2)+"px"}fit();addEventListener("resize",fit);f.onload=function(){try{f.contentWindow.focus()}catch(e){}};f.focus()})();</script></body></html>

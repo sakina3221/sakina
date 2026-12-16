@@ -1,0 +1,4 @@
+(function(){function show(m){try{var d=document.getElementById('__err');if(!d){d=document.createElement('pre');d.id='__err';d.style.cssText='position:fixed;left:20px;right:20px;top:20px;z-index:999999;background:#300;color:#fff;font:26px/1.4 monospace;padding:20px;white-space:pre-wrap;direction:ltr;text-align:left;max-height:900px;overflow:hidden;border:3px solid #f55';(document.body||document.documentElement).appendChild(d);}d.textContent+=m+'\n';}catch(e){}}
+window.addEventListener('error',function(e){show('ERR: '+e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno);});
+window.addEventListener('unhandledrejection',function(e){show('REJ: '+(e.reason&&e.reason.message||e.reason));});
+window.__bootT=setTimeout(function(){var r=document.getElementById('root');if(r&&!r.children.length)show('البرنامج ما اشتغل (root فاضي). UA: '+navigator.userAgent);},6000);})();
