@@ -135,26 +135,82 @@ a:focus,button:focus,input:focus{outline:3px solid var(--accent);outline-offset:
   .steps h4{font-size:25px}
   .steps ul,.card p,.feat span{font-size:20px}
 }
+
+.cat{margin-top:30px}.cat-h{font-family:var(--display);font-size:26px;margin:0 0 4px}.cat-i{color:var(--muted);margin:0}
+.note2{font-size:14.5px;color:var(--muted);margin:0}
+.adm-link{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;padding:0}
+.adm-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px))}
+.adm-bar .btn{min-height:42px;padding:0 16px;font-size:15px}.adm-bar .dirty{color:var(--soon);font-size:14px}.adm-bar b{margin-inline-end:auto}
+body.is-admin{padding-bottom:84px}
+.adm-modal{align-items:flex-start;overflow:auto}.gate-box.wide{max-width:640px;margin:20px auto}
+.gate-box .txt{height:52px;font:600 17px/1 var(--body);letter-spacing:0;text-align:start}
+.gate-box label{display:block;color:var(--muted);font-size:14px;margin:10px 0 4px}
+.gate-box input:not(.txt),.gate-box textarea,.gate-box select{width:100%;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--fg);font:500 16px/1.5 var(--body);letter-spacing:0;text-align:start;direction:rtl;padding:8px 12px;height:auto}
+.gate-box input[type=file]{padding:8px}.gate-box h4{font-family:var(--display);margin:20px 0 6px}
+.gate-box .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.gate-box .grow{flex:1 1 160px;min-width:0}
+.dim2{color:var(--muted);font-size:14px;margin:0 0 8px}
+.adm-msg{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:15px}
+.ac{border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.ar{border-top:1px solid var(--line);padding-top:8px}
+.mini{min-height:36px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--fg);font:600 14px/1 var(--body);cursor:pointer}.mini.red{color:#ff7b7b}
+.btn.adm-e{min-height:40px;font-size:15px}
+
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:-28px;background:var(--surface);margin:-28px -28px 14px;padding:16px 28px;border-bottom:1px solid var(--line);z-index:2;border-radius:22px 22px 0 0}.mh h3{margin:0!important}
+.ptabs{display:flex;gap:6px;background:var(--surface-2);border-radius:14px;padding:4px;margin-bottom:12px}
+.pt{flex:1;min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:700 14px/1.2 var(--display);cursor:pointer;padding:0 6px}.pt.on{background:var(--accent);color:var(--accent-fg)}
+.bx{border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px;background:var(--surface)}
+.bx h4{font-family:var(--display);font-size:17px;margin:0 0 10px!important;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fg{margin:0 0 10px}.fg label{margin:0 0 4px!important}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:480px){.two{grid-template-columns:1fr}}
+.actbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.actbar.sticky{position:sticky;bottom:-28px;background:var(--surface);padding:12px 0 4px;border-top:1px solid var(--line);margin-top:14px}
+.ab{min-height:42px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--fg);font:700 15px/1 var(--display);cursor:pointer}
+.ab.p{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.ab.red{color:#ff7b7b}
+.cat-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.cat-top .cname{flex:1 1 180px;font:800 18px/1.4 var(--display)!important}.grp{display:flex;gap:6px}
+.cintro{margin-bottom:6px}
+.chip{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}.chip.ok{color:var(--ok);border-color:currentColor}.chip.soon{color:var(--soon);border-color:currentColor}
+.ar{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.ar-h{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.ar-h b{font-family:var(--display);font-size:16px;margin-inline-end:auto}
+.ar-a{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ar-a select{flex:1 1 150px;width:auto!important;min-width:0;font-size:14px!important;padding:6px 8px!important}
+.adm-modal .gate-box{padding-top:28px}
+
+.gate-box.wide{padding:20px;max-height:none}.mt{margin:0!important;font-size:22px!important}
+.atabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.at{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--fg);font:700 14px/1.2 var(--display);cursor:pointer;padding:4px 6px}
+.at.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.blk{border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 14px;background:var(--surface)}
+.blk-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}.blk-h b{font-family:var(--display);font-size:17px}.blk-h span{color:var(--muted);font-size:13px}
+.fd{margin:0 0 10px;min-width:0}.fd label{margin:0 0 4px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+.logo-row{display:flex;gap:12px;align-items:flex-start}.lp{width:64px;height:64px;border-radius:14px;object-fit:cover;border:1px solid var(--line);flex:none}
+.cat-row{flex-wrap:nowrap;align-items:center}.cat-row .cn{font:800 17px/1.4 var(--display)!important}
+.ci{margin:0 0 8px}
+.ar{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:8px}
+.ar-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ar-a{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:0 9px;color:var(--muted)}.chip.ok{color:var(--ok);border-color:currentColor}.chip.soon{color:var(--soon);border-color:currentColor}
+.mini.pri{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.mvs{font-size:13px!important;padding:5px 8px!important}
+.adm-foot{position:sticky;bottom:-20px;margin:16px -20px -20px;padding:12px 20px;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;border-radius:0 0 22px 22px}
+.adm-foot .btn{min-height:46px;padding:0 20px}
+.okc{color:var(--ok)}.badc{color:var(--soon)}
+details{margin:0 0 10px;color:var(--muted)}summary{cursor:pointer;color:var(--accent);font-weight:700}
+.dim2 ol{padding-inline-start:20px;margin:6px 0}
 </style>
 
 </head>
 <body>
 <div class="wrap" dir="rtl" lang="ar">
   <header>
-    <img src="logo.jpg" alt="شعار سكينة" width="46" height="46">
-    <div><b>سكينة </b><br><span>المطور / محمد عبدالعزيز فقيهي</span></div>
-    <a class="btn primary store" href="https://sakina1.rmz.gg/" target="_blank" rel="noopener">المتجر</a>
+    <img id="h-logo" src="logo.jpg" alt="شعار الموقع" width="46" height="46">
+    <div><b id="h-name">سكينة </b><br><span id="h-dev"></span></div>
+    <a class="btn primary store" id="h-store" href="https://sakina1.rmz.gg/" target="_blank" rel="noopener">المتجر</a>
   </header>
 
   <section class="hero">
     <div class="hero-text">
-      <div class="eyebrow">تطبيق عربي لشاشتك</div>
-      <h1>سكينة تملأ المكان</h1>
-      <p class="lead">مواقيت الصلاة والأذكار ولوحات الحرم والتراث، مع كل تطبيقاتك ومداخل الشاشة في واجهة هادئة وسريعة.</p>
-      <div class="cta">
-        <a class="btn primary" href="#lg">تنزيل لشاشات LG</a>
-        <a class="btn" href="#android">تنزيل لأندرويد</a>
-      </div>
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 id="h1"></h1>
+      <p class="lead" id="lead"></p>
+      <div class="cta" id="cta"></div>
     </div>
     <figure class="shot" style="margin:0">
       <div class="tv" id="tv">
@@ -181,42 +237,9 @@ a:focus,button:focus,input:focus{outline:3px solid var(--accent);outline-offset:
 
   <section class="sec" id="download">
     <h2>التنزيل</h2>
-    <p style="color:var(--muted);margin:0">اختر نوع شاشتك. التنزيل يحتاج كود التفعيل اللي وصلك عند الشراء.</p>
-    <div class="cards">
-      <article class="card" id="lg">
-        <div class="card-top"><h3>شاشات LG</h3><span class="tag ok">متاح</span></div>
-        <p>لأنظمة webOS، ملف IPK يُركَّب عبر وضع المطور.</p>
-        <div class="meta"><span>الإصدار <b>1.1.2</b></span><span>الحجم <b>4.5 ميغابايت</b></span><span>الصيغة <b>IPK</b></span></div>
-        <button type="button" class="btn primary" data-dl="lg" data-label="تنزيل ملف IPK">تنزيل ملف IPK</button>
-        <a class="how" href="#install" data-tab="lg">طريقة التثبيت على LG ↓</a>
-      </article>
-
-      <article class="card" id="android">
-        <div class="card-top"><h3>أندرويد TV</h3><span class="tag ok">متاح</span></div>
-        <p>لشاشات TCL وغيرها من أجهزة أندرويد TV وGoogle TV.</p>
-        <div class="meta"><span>الإصدار <b>1.1.2</b></span><span>الصيغة <b>APK</b></span></div>
-        <button type="button" class="btn primary" data-dl="android" data-label="تنزيل ملف APK">تنزيل ملف APK</button>
-        <a class="how" href="#install" data-tab="android">طريقة التثبيت على أندرويد ↓</a>
-      </article>
-
-      <article class="card" id="car">
-        <div class="card-top"><h3>Sakina Car</h3><span class="tag ok">متاح</span></div>
-        <p>تطبيق وضع السيارة لتابلت أندرويد: قراءات OBD، الأعطال، مواقيت الصلاة، الخرائط، الموسيقى، وأوضاع Eco / Normal / Sport.</p>
-        <div class="meta"><span>الصيغة <b>APK</b></span><span>الجهاز <b>تابلت أندرويد</b></span></div>
-        <button type="button" class="btn primary" data-dl="car" data-label="تنزيل Sakina Car">تنزيل Sakina Car</button>
-        <p style="color:var(--muted);font-size:.9em;margin:10px 0 0">التثبيت: انقل الملف للتابلت، افتحه، واسمح بالتثبيت من مصدر غير معروف مرة وحدة.</p>
-      </article>
-
-      <article class="card" id="cardev">
-        <div class="card-top"><h3>Sakina Car Dev</h3><span class="tag ok">متاح</span></div>
-        <p>تطبيق تشخيص السيارات: اختيار السيارة، علامات الطبلون، اتصال بجهاز OBD (WiFi / BLE)، قراءة البيانات الحية والأعطال، وقسم التعديلات. الكتابة في السيارة تحتاج عناوين صحيحة لسيارتك وقد ترفضها بعض السيارات.</p>
-        <div class="meta"><span>الصيغة <b>APK</b></span><span>الجهاز <b>جوال / تابلت أندرويد</b></span></div>
-        <button type="button" class="btn primary" data-dl="dev" data-label="تنزيل Sakina Car Dev">تنزيل Sakina Car Dev</button>
-        <p style="color:var(--muted);font-size:.9em;margin:10px 0 0">التثبيت: افتح الملف واسمح بالتثبيت من مصدر غير معروف مرة وحدة.</p>
-      </article>
-    </div>
+    <p style="color:var(--muted);margin:0" id="dl-intro"></p>
+    <div id="cats"></div>
   </section>
-
 
   <section class="sec" id="install">
     <h2>التثبيت</h2>
@@ -267,8 +290,9 @@ a:focus,button:focus,input:focus{outline:3px solid var(--accent);outline-offset:
   </section>
 
   <footer>
-    <span>المطور / <b>محمد عبدالعزيز فقيهي</b></span>
-    <span>سكينة 1.1.2</span>
+    <span>المطور / <b id="f-dev"></b></span>
+    <span id="f-right"></span>
+    <button type="button" class="adm-link" id="adm-open">تسجيل دخول الإدارة</button>
   </footer>
 </div>
 
@@ -301,58 +325,178 @@ document.addEventListener("click",function(e){var t=e.target;while(t&&t!==docume
     <div class="gate-row"><button type="submit" class="btn primary">تحقق وتنزيل</button><button type="button" class="btn" id="gate-x">إلغاء</button></div>
   </form>
 </div>
+<div class="gate" id="login" hidden role="dialog" aria-modal="true" aria-labelledby="lg-t">
+  <form class="gate-box" id="lg-f" autocomplete="off">
+    <h3 id="lg-t">تسجيل دخول الإدارة</h3>
+    <p>أدخل اسم المستخدم وكلمة المرور.</p>
+    <input class="txt" id="lg-u" type="text" placeholder="اسم المستخدم" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <input class="txt" id="lg-p" type="password" placeholder="كلمة المرور" autocomplete="current-password" style="margin-top:10px">
+    <div id="lg-p2w" hidden><input class="txt" id="lg-p2" type="password" placeholder="أعد كتابة كلمة المرور" autocomplete="new-password" style="margin-top:10px"></div>
+    <div class="gate-err" id="lg-e" role="alert"></div>
+    <div class="gate-row"><button type="submit" class="btn primary">دخول</button><button type="button" class="btn" id="lg-x">إلغاء</button></div>
+  </form>
+</div>
+<div class="adm-bar" id="adm-bar" hidden>
+  <b>وضع الإدارة</b><span class="dirty" id="adm-dirty" hidden>● تغييرات غير محفوظة</span>
+  <button type="button" class="btn" id="adm-pb">إدارة الموقع</button>
+  <button type="button" class="btn primary" id="adm-sv">حفظ</button>
+  <button type="button" class="btn" id="adm-lo">خروج</button>
+</div>
+<div class="gate adm-modal" id="adm" hidden><div class="gate-box wide"><div class="mh"><h3>إدارة الموقع</h3><button type="button" class="ab" id="adm-c">إغلاق</button></div><div id="adm-b"></div></div></div>
+<div class="gate adm-modal" id="ed" hidden style="z-index:60"><div class="gate-box wide"><div class="mh"><h3 class="mt">تعديل التطبيق</h3></div><div id="ed-b"></div></div></div>
 <script>
 (function(){
-var HASHES=["e6a6cbff3d0d3154165f01d6d6130c1a621111a6e0f53e79cc45caf3a164f32f","7b537cbbb095467d1a30022ce373c565449b4882772b1953ca1e9fc39a4ec1aa"],DEVHASH="43ead4dfbd0007b42159332dae28b7fbdef7e891b9721b15310263847c881abc",FILES={dev:"aHR0cHM6Ly9naXRodWIuY29tL3Nha2luYTMyMjEvc2FraW5hLWNhci1kZXYvcmVsZWFzZXMvZG93bmxvYWQvbGF0ZXN0L1Nha2luYUNhckRldi5hcGs=",lg:"U2FraW5hLUxHLTEuMS4yLmlwaw==",android:"U2FraW5hLUFuZHJvaWQtMS4xLjIuYXBr",car:"aHR0cHM6Ly9naXRodWIuY29tL3Nha2luYTMyMjEvc2FraW5hLWNhci9yZWxlYXNlcy9kb3dubG9hZC9sYXRlc3QvU2FraW5hQ2FyLmFwaw=="};
+var REPO="sakina3221/sakina",BR="main",PATH="site/data.json";
+var H1="e6a6cbff3d0d3154165f01d6d6130c1a621111a6e0f53e79cc45caf3a164f32f",H2="7b537cbbb095467d1a30022ce373c565449b4882772b1953ca1e9fc39a4ec1aa",HD="43ead4dfbd0007b42159332dae28b7fbdef7e891b9721b15310263847c881abc";
+var DEF={v:1,site:{name:"سكينة ",dev:"محمد عبدالعزيز فقيهي",logo:"logo.jpg",store:"https://sakina1.rmz.gg/",eyebrow:"تطبيق عربي لشاشتك",title:"سكينة تملأ المكان",lead:"مواقيت الصلاة والأذكار ولوحات الحرم والتراث، مع كل تطبيقاتك ومداخل الشاشة في واجهة هادئة وسريعة.",downloadIntro:"اختر التطبيق المناسب. التنزيل يحتاج كود التفعيل اللي وصلك عند الشراء.",footer:"سكينة 1.1.2"},
+cats:[
+{id:"tv",name:"تطبيقات التلفاز",cta:"تطبيقات التلفاز",intro:"اختر نوع شاشتك. تطبيق سكينة للتلفزيونات.",apps:[
+{id:"lg",name:"شاشات LG",desc:"لأنظمة webOS، ملف IPK يُركَّب عبر وضع المطور.",tag:"ok",tagText:"متاح",meta:[["الإصدار","1.1.2"],["الحجم","4.5 ميغابايت"],["الصيغة","IPK"]],btn:"تنزيل ملف IPK",url:"Sakina-LG-1.1.2.ipk",how:"lg",howText:"طريقة التثبيت على LG ↓",note:"",codes:[H1,H2]},
+{id:"android",name:"أندرويد TV",desc:"لشاشات TCL وغيرها من أجهزة أندرويد TV وGoogle TV.",tag:"ok",tagText:"متاح",meta:[["الإصدار","1.1.2"],["الصيغة","APK"]],btn:"تنزيل ملف APK",url:"Sakina-Android-1.1.2.apk",how:"android",howText:"طريقة التثبيت على أندرويد ↓",note:"",codes:[H1,H2]}]},
+{id:"car",name:"تطبيقات السيارات",cta:"تطبيقات السيارات",intro:"تطبيقات للسيارة على جوال أو تابلت أندرويد.",apps:[
+{id:"carapp",name:"Sakina Car",desc:"تطبيق وضع السيارة لتابلت أندرويد: قراءات OBD، الأعطال، مواقيت الصلاة، الخرائط، الموسيقى، وأوضاع Eco / Normal / Sport.",tag:"ok",tagText:"متاح",meta:[["الصيغة","APK"],["الجهاز","تابلت أندرويد"]],btn:"تنزيل Sakina Car",url:"https://github.com/sakina3221/sakina-car/releases/download/latest/SakinaCar.apk",how:"",howText:"",note:"التثبيت: انقل الملف للتابلت، افتحه، واسمح بالتثبيت من مصدر غير معروف مرة وحدة.",codes:[H1,H2]},
+{id:"cardev",name:"Sakina Car Dev",desc:"تطبيق تشخيص السيارات: اختيار السيارة، علامات الطبلون، اتصال بجهاز OBD (WiFi / BLE)، قراءة البيانات الحية والأعطال، وقسم التعديلات. الكتابة في السيارة تحتاج عناوين صحيحة لسيارتك وقد ترفضها بعض السيارات.",tag:"ok",tagText:"متاح",meta:[["الصيغة","APK"],["الجهاز","جوال / تابلت أندرويد"]],btn:"تنزيل Sakina Car Dev",url:"https://github.com/sakina3221/sakina-car-dev/releases/download/latest/SakinaCarDev.apk",how:"",howText:"",note:"التثبيت: افتح الملف واسمح بالتثبيت من مصدر غير معروف مرة وحدة.",codes:[HD]}]}
+],admin:{user:"sakina@gmail.com",salt:"1e59575253f353acd9add05d32a9a033",iter:200000,hash:"69a671369114930fc95eb8ac72b00cda9a6d607e7fc4804b681cc231a1b0b8b1"}};
+var D=null,dirty=false,isAdmin=false,gateApp=null,gBusy=false,fails=0,tabNow="site",editId=null,tmpCode="";
 function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function norm(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"")}
+function uid(){return"a"+Math.random().toString(36).slice(2,8)}
 function sha(msg){
-  if(window.crypto&&crypto.subtle&&window.TextEncoder){
-    return crypto.subtle.digest("SHA-256",new TextEncoder().encode(msg)).then(function(b){var a=new Uint8Array(b),o="";for(var i=0;i<a.length;i++)o+=("0"+a[i].toString(16)).slice(-2);return o});
-  }
-  return Promise.resolve(sha256js(msg));
+  if(window.crypto&&crypto.subtle&&window.TextEncoder){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(msg)).then(hex)}
+  return Promise.resolve(sha256js(msg))}
+function hex(b){var a=new Uint8Array(b),o="";for(var i=0;i<a.length;i++)o+=("0"+a[i].toString(16)).slice(-2);return o}
+function sha256js(m){var K=[],H=[],n=2,c=0;while(c<64){var p=true;for(var i=2;i*i<=n;i++){if(n%i===0){p=false;break}}if(p){if(c<8)H[c]=((Math.pow(n,.5)%1)*4294967296)|0;K[c]=((Math.pow(n,1/3)%1)*4294967296)|0;c++}n++}var b=unescape(encodeURIComponent(m)),l=b.length*8,w=[],i,j;for(i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);w[l>>5]|=0x80<<(24-l%32);w[(((l+64)>>9)<<4)+15]=l;function R(x,k){return(x>>>k)|(x<<(32-k))}for(i=0;i<w.length;i+=16){var W=[],a=H[0],bb=H[1],cc=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];for(j=0;j<64;j++){if(j<16)W[j]=w[i+j]|0;else{var s0=R(W[j-15],7)^R(W[j-15],18)^(W[j-15]>>>3),s1=R(W[j-2],17)^R(W[j-2],19)^(W[j-2]>>>10);W[j]=(W[j-16]+s0+W[j-7]+s1)|0}var S1=R(e,6)^R(e,11)^R(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[j]+W[j])|0,S0=R(a,2)^R(a,13)^R(a,22),mj=(a&bb)^(a&cc)^(bb&cc),t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=cc;cc=bb;bb=a;a=(t1+t2)|0}H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+cc)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}var o="";for(i=0;i<8;i++)o+=("00000000"+(H[i]>>>0).toString(16)).slice(-8);return o}
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function ssGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+function ssSet(k,v){try{if(v==null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){}}
+function findApp(id){for(var i=0;i<D.cats.length;i++)for(var j=0;j<D.cats[i].apps.length;j++)if(D.cats[i].apps[j].id===id)return{a:D.cats[i].apps[j],c:D.cats[i],i:j,ci:i};return null}
+function mark(){dirty=true;render()}
+// ---------------- public page
+function appHtml(a){
+  var m=(a.meta||[]).map(function(x){return"<span>"+esc(x[0])+" <b>"+esc(x[1])+"</b></span>"}).join("");
+  var b=a.url?'<button type="button" class="btn primary" data-dl="'+esc(a.id)+'">'+esc(a.btn||"تنزيل")+"</button>":'<span class="btn" aria-disabled="true">قريبًا</span>';
+  return'<article class="card" id="app-'+esc(a.id)+'"><div class="card-top"><h3>'+esc(a.name)+'</h3><span class="tag '+(a.tag==="soon"?"soon":"ok")+'">'+esc(a.tagText||"")+"</span></div><p>"+esc(a.desc)+'</p><div class="meta">'+m+"</div>"+b+
+  (a.how?'<a class="how" href="#install" data-tab="'+esc(a.how)+'">'+esc(a.howText||"طريقة التثبيت ↓")+"</a>":"")+
+  (a.note?'<p class="note2">'+esc(a.note)+"</p>":"")+(isAdmin?'<button type="button" class="btn adm-e" data-edit="'+esc(a.id)+'">تعديل التطبيق</button>':"")+"</article>"}
+function render(){
+  var s=D.site;
+  $("h-logo").src=s.logo;$("h-name").textContent=s.name;$("h-dev").textContent="المطور / "+s.dev;$("h-store").href=s.store;document.title=String(s.name).trim()||"سكينة";
+  $("eyebrow").textContent=s.eyebrow;$("h1").textContent=s.title;$("lead").textContent=s.lead;$("dl-intro").textContent=s.downloadIntro;
+  $("cta").innerHTML=D.cats.map(function(c,i){return'<a class="btn'+(i?"":" primary")+'" href="#cat-'+esc(c.id)+'">'+esc(c.cta||c.name)+"</a>"}).join("");
+  $("cats").innerHTML=D.cats.map(function(c){return'<div class="cat" id="cat-'+esc(c.id)+'"><h3 class="cat-h">'+esc(c.name)+"</h3>"+(c.intro?'<p class="cat-i">'+esc(c.intro)+"</p>":"")+'<div class="cards">'+c.apps.map(appHtml).join("")+"</div></div>"}).join("");
+  $("f-dev").textContent=s.dev;$("f-right").textContent=s.footer;
+  document.body.className=isAdmin?"is-admin":"";
+  $("adm-bar").hidden=!isAdmin;$("adm-open").hidden=isAdmin;$("adm-dirty").hidden=!dirty;
+  if(!$("adm").hidden)panel();
 }
-function sha256js(m){
-  var K=[],H=[],n=2,c=0;
-  while(c<64){var p=true;for(var i=2;i*i<=n;i++){if(n%i===0){p=false;break}}
-    if(p){if(c<8)H[c]=((Math.pow(n,.5)%1)*4294967296)|0;K[c]=((Math.pow(n,1/3)%1)*4294967296)|0;c++}n++}
-  var b=unescape(encodeURIComponent(m)),l=b.length*8,w=[],i,j;
-  for(i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);
-  w[l>>5]|=0x80<<(24-l%32);w[(((l+64)>>9)<<4)+15]=l;
-  function R(x,k){return(x>>>k)|(x<<(32-k))}
-  for(i=0;i<w.length;i+=16){
-    var W=[],a=H[0],bb=H[1],cc=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
-    for(j=0;j<64;j++){
-      if(j<16)W[j]=w[i+j]|0;else{var s0=R(W[j-15],7)^R(W[j-15],18)^(W[j-15]>>>3),s1=R(W[j-2],17)^R(W[j-2],19)^(W[j-2]>>>10);W[j]=(W[j-16]+s0+W[j-7]+s1)|0}
-      var S1=R(e,6)^R(e,11)^R(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[j]+W[j])|0,S0=R(a,2)^R(a,13)^R(a,22),mj=(a&bb)^(a&cc)^(bb&cc),t2=(S0+mj)|0;
-      h=g;g=f;f=e;e=(d+t1)|0;d=cc;cc=bb;bb=a;a=(t1+t2)|0}
-    H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+cc)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}
-  var o="";for(i=0;i<8;i++)o+=("00000000"+(H[i]>>>0).toString(16)).slice(-8);return o}
-window.__sha256js=sha256js;
-function unlocked(){try{return localStorage.getItem("sk_unlock")==="1"}catch(e){return false}}
-function setUnlocked(){try{localStorage.setItem("sk_unlock","1")}catch(e){}}
-function link(btn){
-  var a=document.createElement("a");a.className=btn.className;a.href=atob(FILES[btn.getAttribute("data-dl")]);a.setAttribute("download","");a.textContent=btn.getAttribute("data-label");btn.parentNode.replaceChild(a,btn);return a}
-function unlockAll(){var bs=document.querySelectorAll("button[data-dl]");for(var i=0;i<bs.length;i++)link(bs[i])}
-var pending=null,fails=0,busy=false;
-function open(btn){pending=btn;$("gate-e").textContent="";$("gate-i").value="";$("gate").hidden=false;setTimeout(function(){$("gate-i").focus()},30)}
-function close(){$("gate").hidden=true;pending=null}
-document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document){if(t.getAttribute&&t.getAttribute("data-dl")&&t.tagName==="BUTTON"){e.preventDefault();open(t);return}t=t.parentNode}});
-$("gate-x").onclick=close;
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("gate").hidden)close()});
-$("gate-f").onsubmit=function(e){
-  e.preventDefault();if(busy)return;
-  var c=norm($("gate-i").value);
-  if(c.length<8){$("gate-e").textContent="اكتب الكود كاملًا.";return}
-  busy=true;
-  sha("sakina|"+c).then(function(h){
-    var isDev=pending&&pending.getAttribute("data-dl")==="dev";var ok=isDev?h===DEVHASH:HASHES.indexOf(h)>-1;
-    if(ok){var b=pending;close();busy=false;var a=document.createElement("a");a.href=atob(FILES[b.getAttribute("data-dl")]);a.setAttribute("download","");a.style.display="none";document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a)},1500)}
-    else{fails++;$("gate-e").textContent="الكود غير صحيح. تأكد منه وحاول مرة ثانية.";setTimeout(function(){busy=false},Math.min(fails,5)*800)}
-  });
-};
+function load(){
+  D=JSON.parse(JSON.stringify(DEF));render();
+  var u="https://api.github.com/repos/"+REPO+"/contents/"+PATH+"?ref="+BR;
+  fetch(u,{headers:{Accept:"application/vnd.github.raw"},cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})
+  .catch(function(){return fetch("data.json?t="+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json()})})
+  .then(function(d){if(d&&d.cats&&d.site&&!dirty){D=d;if(!D.admin)D.admin=DEF.admin;if(ssGet("sk_adm")==="1"&&D.admin)isAdmin=true;render()}}).catch(function(){if(ssGet("sk_adm")==="1"&&D.admin){isAdmin=true;render()}});
+}
+// ---------------- download gate
+function startDl(a){var l=document.createElement("a");l.href=a.url;l.setAttribute("download","");l.style.display="none";document.body.appendChild(l);l.click();setTimeout(function(){document.body.removeChild(l)},1500)}
+function openGate(a){gateApp=a;$("gate-e").textContent="";$("gate-i").value="";$("gate-t").textContent="كود التفعيل: "+a.name;$("gate").hidden=false;setTimeout(function(){$("gate-i").focus()},30)}
+function closeGate(){$("gate").hidden=true;gateApp=null}
+$("gate-x").onclick=closeGate;
+$("gate-f").onsubmit=function(e){e.preventDefault();if(gBusy||!gateApp)return;var c=norm($("gate-i").value);if(c.length<8){$("gate-e").textContent="اكتب الكود كاملًا.";return}gBusy=true;
+  sha("sakina|"+c).then(function(h){var a=gateApp;if(a&&(a.codes||[]).indexOf(h)>-1){closeGate();gBusy=false;startDl(a)}else{fails++;$("gate-e").textContent="الكود غير صحيح. تأكد منه وحاول مرة ثانية.";setTimeout(function(){gBusy=false},Math.min(fails,5)*800)}})};
+// ---------------- admin: login
+function enc(s){return new TextEncoder().encode(s)}
+function pbk(pw,salt,iter){return crypto.subtle.importKey("raw",enc(pw),"PBKDF2",false,["deriveBits"]).then(function(k){return crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc(salt),iterations:iter},k,256)}).then(hex)}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return a}
+function openLogin(){var first=!D.admin;$("lg-t").textContent=first?"إنشاء حساب الإدارة (أول مرة)":"تسجيل دخول الإدارة";$("lg-p2w").hidden=!first;$("lg-e").textContent="";$("lg-u").value="";$("lg-p").value="";$("lg-p2").value="";$("login").hidden=false;setTimeout(function(){$("lg-u").focus()},30)}
+$("lg-x").onclick=function(){$("login").hidden=true};
+$("lg-f").onsubmit=function(e){e.preventDefault();var u=$("lg-u").value.trim(),p=$("lg-p").value,first=!D.admin;
+  if(!(window.crypto&&crypto.subtle)){$("lg-e").textContent="المتصفح لا يدعم التشفير (استخدم https).";return}
+  if(u.length<3||p.length<8){$("lg-e").textContent="اسم المستخدم 3 أحرف على الأقل وكلمة المرور 8 أحرف على الأقل.";return}
+  if(first){if(p!==$("lg-p2").value){$("lg-e").textContent="كلمتا المرور غير متطابقتين.";return}
+    var salt=hex(rnd(16).buffer);pbk(p,salt,200000).then(function(h){D.admin={user:u,salt:salt,iter:200000,hash:h};isAdmin=true;ssSet("sk_adm","1");$("login").hidden=true;mark();panel2("sec");note("تم إنشاء الحساب. الآن أدخل التوكن ثم اضغط «حفظ التغييرات» ليُحفظ الحساب.")});return}
+  var a=D.admin;pbk(p,a.salt,a.iter).then(function(h){if(u.toLowerCase()===String(a.user).toLowerCase()&&h===a.hash){isAdmin=true;ssSet("sk_adm","1");$("login").hidden=true;render()}else{$("lg-e").textContent="اسم المستخدم أو كلمة المرور غير صحيحة."}})};
+$("adm-open").onclick=openLogin;
+function logout(){if(dirty&&!confirm("فيه تغييرات غير محفوظة. تخرج بدون حفظ؟"))return;isAdmin=false;ssSet("sk_adm",null);$("adm").hidden=true;$("ed").hidden=true;if(dirty){dirty=false;load()}else render()}
+function note(m){var e=$("adm-msg");if(!e)return;e.textContent=m;e.hidden=!m}
+// ---------------- admin: panel
+function fld(id,label,val,ta){return'<div class="fd"><label for="'+id+'">'+label+"</label>"+(ta?'<textarea id="'+id+'" rows="3">'+esc(val)+"</textarea>":'<input id="'+id+'" value="'+esc(val)+'">')+"</div>"}
+function blk(t,sub,inner){return'<section class="blk"><div class="blk-h"><b>'+t+"</b>"+(sub?"<span>"+sub+"</span>":"")+"</div>"+inner+"</section>"}
+function panel2(t){tabNow=t;$("adm").hidden=false;panel()}
+function panel(){
+  var T=[["site","الموقع"],["apps","الأقسام والتطبيقات"],["sec","الحفظ والأمان"]];
+  var h='<div class="atabs">'+T.map(function(x){return'<button type="button" class="at'+(tabNow===x[0]?" on":"")+'" data-pt="'+x[0]+'">'+x[1]+"</button>"}).join("")+'</div><div id="adm-msg" class="adm-msg" hidden></div>';
+  var s=D.site;
+  if(tabNow==="site"){
+    h+=blk("الهوية","الاسم والشعار",'<div class="g2">'+fld("s-name","اسم الموقع",s.name)+fld("s-dev","اسم المطوّر",s.dev)+'</div><div class="logo-row"><img class="lp" src="'+esc(s.logo)+'" alt=""><div class="grow">'+fld("s-logo","رابط الشعار",s.logo)+'<div class="fd"><label for="s-logo-f">أو ارفع صورة جديدة</label><input type="file" id="s-logo-f" accept="image/*"></div></div></div>'+fld("s-store","رابط المتجر",s.store));
+    h+=blk("الصفحة الرئيسية","أول ما يفتح الزائر",fld("s-eyebrow","السطر الصغير",s.eyebrow)+fld("s-title","العنوان الكبير",s.title)+fld("s-lead","الوصف",s.lead,1));
+    h+=blk("التنزيل والفوتر","",fld("s-intro","جملة قسم التنزيل",s.downloadIntro,1)+fld("s-foot","نص الفوتر",s.footer));
+    h+='<div class="row"><button type="button" class="btn" data-act="site-ok">تطبيق التعديلات</button></div>'}
+  if(tabNow==="apps"){
+    h+='<p class="dim2">رتّب الأقسام والتطبيقات بالأسهم. التعديل يظهر لك فورًا، ولا ينشر للزوار إلا بعد «حفظ على الموقع».</p>';
+    D.cats.forEach(function(c,ci){
+      var rows=c.apps.map(function(a,ai){return'<div class="ar"><div class="ar-t"><b>'+esc(a.name)+'</b><span class="chip '+(a.tag==="soon"?"soon":"ok")+'">'+esc(a.tagText||"")+"</span>"+((a.codes||[]).length?'<span class="chip">'+a.codes.length+" كود</span>":'<span class="chip">مجاني</span>')+'</div><div class="ar-a"><button type="button" class="mini" data-act="app-up" data-c="'+ci+'" data-i="'+ai+'">↑</button><button type="button" class="mini" data-act="app-dn" data-c="'+ci+'" data-i="'+ai+'">↓</button><button type="button" class="mini pri" data-edit="'+esc(a.id)+'">تعديل</button><button type="button" class="mini red" data-act="app-del" data-c="'+ci+'" data-i="'+ai+'">حذف</button></div><select class="mvs" data-mv="'+esc(a.id)+'" aria-label="نقل إلى قسم">'+D.cats.map(function(x,k){return'<option value="'+k+'"'+(k===ci?" selected":"")+">نقل إلى: "+esc(x.name)+"</option>"}).join("")+"</select></div>"}).join("");
+      h+='<section class="blk"><div class="blk-h cat-row"><input class="grow cn" value="'+esc(c.name)+'" data-cn="'+ci+'" aria-label="اسم القسم"><div class="ar-a"><button type="button" class="mini" data-act="cat-up" data-i="'+ci+'">↑</button><button type="button" class="mini" data-act="cat-dn" data-i="'+ci+'">↓</button><button type="button" class="mini red" data-act="cat-del" data-i="'+ci+'">حذف</button></div></div><input class="ci" placeholder="جملة تحت اسم القسم (اختياري)" value="'+esc(c.intro||"")+'" data-ci="'+ci+'" aria-label="وصف القسم">'+(rows||'<p class="dim2">لا تطبيقات في هذا القسم.</p>')+'<button type="button" class="btn" data-act="app-add" data-c="'+ci+'">+ إضافة تطبيق</button></section>'});
+    h+='<button type="button" class="btn" data-act="cat-add">+ إضافة قسم جديد</button>'}
+  if(tabNow==="sec"){var has=!!lsGet("sk_gh");
+    h+=blk("ربط GitHub","عشان يُحفظ الموقع",'<p class="dim2">حالة التوكن: <b class="'+(has?"okc":"badc")+'">'+(has?"محفوظ في هذا المتصفح":"غير موجود")+'</b></p><details><summary>كيف أطلع التوكن؟</summary><ol class="dim2"><li>GitHub ← Settings ← Developer settings</li><li>Personal access tokens ← Fine-grained tokens ← Generate new token</li><li>Repository access: اختر مستودع <b>sakina</b> فقط</li><li>Permissions ← Contents: <b>Read and write</b></li><li>انسخ التوكن والصقه تحت</li></ol></details>'+fld("t-tok","الصق التوكن هنا","")+'<div class="row"><button type="button" class="btn" data-act="tok-save">حفظ التوكن</button><button type="button" class="mini red" data-act="tok-clear">حذف التوكن</button></div>');
+    h+=blk("حساب الإدارة","تغيير الدخول",'<div class="g2">'+fld("a-user","اسم المستخدم",D.admin?D.admin.user:"")+'<div class="fd"><label for="a-pw">كلمة مرور جديدة (اتركها فاضية للإبقاء)</label><input id="a-pw" type="password" autocomplete="new-password"></div></div><div class="row"><button type="button" class="btn" data-act="acct">تغيير</button></div>')}
+  h+='<div class="adm-foot"><span class="'+(dirty?"badc":"okc")+'">'+(dirty?"● فيه تغييرات غير محفوظة":"✓ كل شيء محفوظ")+'</span><button type="button" class="btn primary" data-act="save">حفظ على الموقع</button></div>';
+  $("adm-b").innerHTML=h;
+  var m=$("adm-msg");if(m&&m.textContent==="")m.hidden=true}
+function val(id){var e=$(id);return e?e.value:""}
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function gh(path,opt){var t=lsGet("sk_gh");if(!t)return Promise.reject(new Error("أدخل التوكن أولًا (تبويب الأمان والحفظ)."));opt=opt||{};opt.headers={Authorization:"Bearer "+t,Accept:"application/vnd.github+json"};return fetch("https://api.github.com/repos/"+REPO+"/"+path,opt)}
+function ghErr(r){return r.json().catch(function(){return{}}).then(function(j){var m=j.message||("خطأ "+r.status);if(r.status===401||r.status===403)m="رفض GitHub التوكن ("+m+"). تأكد من صلاحية Contents: Read and write على مستودع sakina.";throw new Error(m)})}
+function put(path,b64c,msg){return gh("contents/"+path+"?ref="+BR).then(function(r){return r.status===404?null:r.ok?r.json():ghErr(r)}).then(function(j){var body={message:msg,content:b64c,branch:BR};if(j&&j.sha)body.sha=j.sha;return gh("contents/"+path,{method:"PUT",body:JSON.stringify(body)})}).then(function(r){return r.ok?r.json():ghErr(r)})}
+function save(){note("جاري الحفظ...");put(PATH,b64(JSON.stringify(D,null,1)),"Admin: update site").then(function(){dirty=false;render();note("تم الحفظ. يظهر للزوار خلال لحظات.")}).catch(function(e){note("لم يُحفظ: "+e.message)})}
+function upLogo(f){if(!f)return;if(f.size>3000000){note("الصورة كبيرة (الحد 3 ميغابايت).");return}note("جاري رفع الصورة...");var rd=new FileReader();rd.onload=function(){var c=String(rd.result).split(",")[1],nm="logo-"+Date.now()+"-"+f.name.replace(/[^A-Za-z0-9._-]/g,"_");put("site/uploads/"+nm,c,"Admin: upload "+nm).then(function(){D.site.logo="https://raw.githubusercontent.com/"+REPO+"/"+BR+"/site/uploads/"+nm;mark();note("تم رفع الصورة. اضغط «حفظ التغييرات على الموقع».")}).catch(function(e){note("فشل الرفع: "+e.message)})};rd.readAsDataURL(f)}
+document.addEventListener("change",function(e){var t=e.target;if(t.id==="s-logo-f")upLogo(t.files[0]);if(t.getAttribute&&t.getAttribute("data-mv")!==null&&t.getAttribute("data-mv")!==undefined){var f=findApp(t.getAttribute("data-mv")),to=+t.value;if(f&&to!==f.ci){f.c.apps.splice(f.i,1);D.cats[to].apps.push(f.a);mark()}}
+  if(t.getAttribute&&t.getAttribute("data-cn")!==null&&t.getAttribute("data-cn")!==undefined){D.cats[+t.getAttribute("data-cn")].name=t.value;mark()}
+  if(t.getAttribute&&t.getAttribute("data-ci")!==null&&t.getAttribute("data-ci")!==undefined){D.cats[+t.getAttribute("data-ci")].intro=t.value;mark()}});
+function mv(a,i,d){var j=i+d;if(j<0||j>=a.length)return;var x=a[i];a[i]=a[j];a[j]=x}
+document.addEventListener("click",function(e){var t=e.target;while(t&&t!==document&&!(t.getAttribute&&(t.getAttribute("data-dl")||t.getAttribute("data-act")||t.getAttribute("data-edit")||t.getAttribute("data-pt")))){t=t.parentNode}if(!t||t===document)return;
+  var dl=t.getAttribute("data-dl");if(dl&&t.tagName==="BUTTON"){var f=findApp(dl);if(f){e.preventDefault();if(!(f.a.codes||[]).length)startDl(f.a);else openGate(f.a)}return}
+  var pt=t.getAttribute("data-pt");if(pt){tabNow=pt;panel();return}
+  var ed=t.getAttribute("data-edit");if(ed){openEd(ed);return}
+  var act=t.getAttribute("data-act"),i=+t.getAttribute("data-i"),c=+t.getAttribute("data-c");
+  if(act==="site-ok"){var s=D.site;s.name=val("s-name");s.dev=val("s-dev");s.logo=val("s-logo");s.store=val("s-store");s.eyebrow=val("s-eyebrow");s.title=val("s-title");s.lead=val("s-lead");s.downloadIntro=val("s-intro");s.footer=val("s-foot");mark();note("تم التطبيق. اضغط حفظ لينشر للزوار.")}
+  if(act==="cat-up"){mv(D.cats,i,-1);mark()}if(act==="cat-dn"){mv(D.cats,i,1);mark()}
+  if(act==="cat-del"){if(D.cats[i].apps.length&&!confirm("القسم فيه تطبيقات وسيُحذف معها. متأكد؟"))return;D.cats.splice(i,1);mark()}
+  if(act==="cat-add"){D.cats.push({id:uid(),name:"قسم جديد",cta:"قسم جديد",intro:"",apps:[]});mark()}
+  if(act==="app-up"){mv(D.cats[c].apps,i,-1);mark()}if(act==="app-dn"){mv(D.cats[c].apps,i,1);mark()}
+  if(act==="app-del"){if(!confirm("حذف التطبيق «"+D.cats[c].apps[i].name+"»؟"))return;D.cats[c].apps.splice(i,1);mark()}
+  if(act==="app-add"){var n={id:uid(),name:"تطبيق جديد",desc:"",tag:"ok",tagText:"متاح",meta:[],btn:"تنزيل",url:"",how:"",howText:"",note:"",codes:[]};D.cats[c].apps.push(n);mark();openEd(n.id)}
+  if(act==="tok-save"){var v=val("t-tok").trim();if(v){lsSet("sk_gh",v);panel();note("تم حفظ التوكن في هذا المتصفح.")}}
+  if(act==="tok-clear"){try{localStorage.removeItem("sk_gh")}catch(x){}panel();note("حُذف التوكن.")}
+  if(act==="save")save();
+  if(act==="acct"){var u=val("a-user").trim(),p=val("a-pw");if(u.length<3){note("اسم المستخدم قصير.");return}var a=D.admin||{},salt=hex(rnd(16).buffer);if(p&&p.length<8){note("كلمة المرور 8 أحرف على الأقل.");return}
+    (p?pbk(p,salt,200000):Promise.resolve(a.hash)).then(function(h){D.admin={user:u,salt:p?salt:a.salt,iter:p?200000:a.iter,hash:h};mark();note("تم التغيير. اضغط حفظ التغييرات على الموقع.")})}
+});
+$("adm-pb").onclick=function(){panel2("site")};$("adm-sv").onclick=function(){if(!lsGet("sk_gh")){panel2("sec");note("أدخل التوكن أولًا.");return}panel2("sec");save()};$("adm-lo").onclick=logout;$("adm-c").onclick=function(){$("adm").hidden=true};
+// ---------------- admin: app editor
+function openEd(id){var f=findApp(id);if(!f)return;editId=id;tmpCode="";edHtml(f.a);$("ed").hidden=false}
+function edHtml(a){var meta=(a.meta||[]).map(function(x){return x[0]+": "+x[1]}).join("\n");
+  var cc=(a.codes||[]).length;
+  $("ed-b").innerHTML=blk("المعلومات","",fld("e-name","اسم التطبيق",a.name)+fld("e-desc","الوصف",a.desc,1)+'<div class="g2"><div class="fd"><label for="e-tag">الحالة</label><select id="e-tag"><option value="ok"'+(a.tag!=="soon"?" selected":"")+'>متاح</option><option value="soon"'+(a.tag==="soon"?" selected":"")+">قريبًا</option></select></div>"+fld("e-tagt","نص الحالة",a.tagText)+"</div>"+fld("e-meta","التفاصيل (سطر لكل معلومة: العنوان: القيمة)",meta,1))+
+  blk("التنزيل","",fld("e-btn","نص زر التنزيل",a.btn)+fld("e-url","رابط ملف التنزيل (فاضي = قريبًا)",a.url)+'<div class="g2"><div class="fd"><label for="e-how">رابط طريقة التثبيت</label><select id="e-how"><option value="">بدون</option><option value="lg"'+(a.how==="lg"?" selected":"")+'>تثبيت LG</option><option value="android"'+(a.how==="android"?" selected":"")+">تثبيت أندرويد</option></select></div>"+fld("e-howt","نص الرابط",a.howText)+"</div>"+fld("e-note","ملاحظة تحت الزر",a.note,1))+
+  blk("أكواد التفعيل",cc?cc+" كود":"مجاني",'<p class="dim2">'+(cc?"الأكواد محفوظة مشفّرة ولا يمكن عرضها.":"لا أكواد: التنزيل مجاني بدون كود.")+'</p><div class="row"><input id="e-code" class="grow" dir="ltr" placeholder="اكتب كودًا أو ولّد واحدًا" value="'+esc(tmpCode)+'"><button type="button" class="mini" id="e-gen">توليد</button><button type="button" class="mini pri" id="e-addc">إضافة</button></div><p class="dim2">انسخ الكود وأرسله للعميل. لن يظهر مرة ثانية.</p><button type="button" class="mini red" id="e-clr">حذف كل الأكواد</button>')+
+  '<div class="adm-foot"><button type="button" class="btn" id="e-x">إغلاق</button><button type="button" class="btn primary" id="e-ok">حفظ التطبيق</button></div>'}
+function edRead(){var f=findApp(editId);if(!f)return null;var a=f.a;a.name=val("e-name");a.desc=val("e-desc");a.tag=val("e-tag");a.tagText=val("e-tagt");a.btn=val("e-btn");a.url=val("e-url").trim();a.how=val("e-how");a.howText=val("e-howt");a.note=val("e-note");
+  a.meta=val("e-meta").split("\n").map(function(l){var i=l.indexOf(":");return i<0?null:[l.slice(0,i).trim(),l.slice(i+1).trim()]}).filter(function(x){return x&&x[0]});return a}
+document.addEventListener("click",function(e){var id=e.target.id;if(!editId||!id||$("ed").hidden)return;
+  if(id==="e-x"){$("ed").hidden=true;editId=null}
+  if(id==="e-ok"){edRead();$("ed").hidden=true;editId=null;mark();note("تم. اضغط حفظ التغييرات على الموقع.")}
+  if(id==="e-gen"){var al="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=rnd(16),s="";for(var i=0;i<16;i++){s+=al[r[i]%al.length];if(i%4===3&&i<15)s+="-"}$("e-code").value=s}
+  if(id==="e-addc"){var c=norm(val("e-code"));if(c.length<8){alert("الكود 8 أحرف أو أرقام على الأقل.");return}var a=edRead();sha("sakina|"+c).then(function(h){a.codes=a.codes||[];if(a.codes.indexOf(h)<0)a.codes.push(h);tmpCode=val("e-code");edHtml(a);dirty=true;render();alert("تمت إضافة الكود: "+tmpCode+"\nانسخه الآن، لن يظهر بعد إغلاق النافذة.")})}
+  if(id==="e-clr"){if(confirm("حذف كل أكواد هذا التطبيق؟ سيصير التنزيل مجانيًا.")){var a2=edRead();a2.codes=[];edHtml(a2);dirty=true;render()}}});
+window.addEventListener("beforeunload",function(e){if(dirty){e.preventDefault();e.returnValue=""}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(!$("gate").hidden)closeGate()}});
 try{localStorage.removeItem("sk_unlock")}catch(e){}
+load();
 })();
+
 </script>
 </body>
 </html>
